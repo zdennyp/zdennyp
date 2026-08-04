@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brake & Steering — Škoda Motorsport Test Evidence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f2f4f3; --panel:#ffffff; --panel2:#f6f8f7; --line:#e1e7e4; --line2:#cdd7d2;
+  --acc:#0d7a4d; --acc-soft:#e3f4ec; --acc-bd:#bfe3d2;
+  --ovr:#1d4ed8; --ovr-soft:#e5ecfb; --ovr-bd:#bfd0f2;
+  --txt:#1a2420; --mut:#4d5e56; --dim:#7d8c84; --faint:#aab6b0;
+  --warn:#b07908; --warnbg:#fdf6e3; --warnbd:#ecd9a0;
+  --bad:#c0392b;
+}
+.mono{font-family:'JetBrains Mono',monospace}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding-bottom:60px}
+#topbar{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--panel)}
+.title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;letter-spacing:.08em;color:var(--txt)}
+.title span{color:var(--acc)}
+.subtitle{font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace}
+button{border:none;border-radius:5px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;background:#e9edeb;color:var(--mut)}
+button:hover{background:#dfe5e2}
+button.primary{background:var(--acc);color:#fff;font-weight:700}
+button.primary:hover{background:#0a6840}
+button.danger{background:#fbe9e7;color:var(--bad)}
+button.ghost{background:transparent;color:var(--dim)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.filebtns{display:flex;gap:6px;align-items:center;border-right:1px solid var(--line);padding-right:10px;margin-right:4px}
+nav{display:flex;gap:4px;padding:14px 20px 10px;flex-wrap:wrap;background:var(--bg)}
+nav button{background:transparent;color:var(--dim);border:1px solid transparent}
+nav button.active{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-bd);font-weight:700}
+nav button.overview.active{background:var(--ovr-soft);color:var(--ovr);border-color:var(--ovr-bd)}
+nav button.t-caliper.active{background:#fdeadd;color:#c2570f;border-color:#f3cfae}
+nav button.t-mc.active{background:#e3edfa;color:#1c64a8;border-color:#c5d9ef}
+nav button.t-rack.active{background:#e3f4ec;color:#0d7a4d;border-color:#bfe3d2}
+nav button.t-pump.active{background:#fbe7ef;color:#b3266b;border-color:#f0c2d6}
+nav button.t-prep{color:#5b3da8}
+nav button.t-prep.active{background:#ece5fb;color:#5b3da8;border-color:#d2c2f0;font-weight:700}
+nav button.t-setup{color:#c0392b}
+nav button.t-setup.active{background:#fbe4e2;color:#c0392b;border-color:#f0c4bf;font-weight:700}
+nav .extra-toggle{margin-left:auto;border:1px solid #f3cfae;background:#fdeadd;color:#c2570f;font-weight:700;letter-spacing:.1em}
+nav .extra-toggle:hover{background:#fbdcc5}
+nav .extra-toggle.on{background:#ef7b1e;color:#fff;border-color:#ef7b1e}
+main{padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+input,select{background:#fff;color:var(--txt);border:1px solid var(--line2);border-radius:5px;padding:7px 9px;font-size:12px;font-family:'JetBrains Mono',monospace}
+input:focus,select:focus{outline:2px solid var(--acc-bd)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:var(--topbar-h,118px);z-index:25;background:var(--bg);padding:10px 0 9px;border-bottom:1px solid var(--line)}
+.limits{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-left:auto}
+.limits label{display:flex;gap:5px;align-items:center}
+.limits input{width:64px;padding:2px 5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 1px 2px rgba(20,40,30,.04)}
+table{width:100%;border-collapse:collapse}
+th{padding:6px 10px;text-align:left;font-size:10.5px;letter-spacing:.1em;color:var(--dim);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--line)}
+td{padding:7px 10px;vertical-align:middle;border-bottom:1px solid #edf1ef}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel2)}
+.badge{padding:1px 8px;border-radius:3px;font-size:11px;font-weight:600;white-space:nowrap;letter-spacing:.04em;display:inline-block}
+.kmwrap{min-width:90px}
+.kmtxt{display:flex;justify-content:flex-start;gap:5px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--mut)}
+.kmtxt .max{color:var(--faint)}
+.kmbar{height:3px;background:#e4e9e6;border-radius:2px;margin-top:2px}
+.kmbar div{height:3px;border-radius:2px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.carhead{background:var(--panel2);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ovr)}
+.carnum{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;letter-spacing:.06em;color:var(--txt)}
+.carbody{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.slotrow{display:grid;grid-template-columns:108px 1fr;gap:8px;align-items:center}
+.slotlbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 8px;border-radius:4px;display:inline-block;text-align:center;cursor:pointer}
+.slotlbl:hover{filter:brightness(0.95);text-decoration:underline}
+.sl-caliper{background:#fdeadd;color:#c2570f;border:1px solid #f3cfae}
+.sl-mc{background:#e3edfa;color:#1c64a8;border:1px solid #c5d9ef}
+.sl-rack{background:#e3f4ec;color:#0d7a4d;border:1px solid #bfe3d2}
+.sl-pump{background:#fbe7ef;color:#b3266b;border:1px solid #f0c2d6}
+.slotrow select{width:100%;height:32px;padding:0 9px;line-height:30px}
+.slotrow select.empty{color:var(--faint)}
+select,select option{text-align:left;text-align-last:left}
+.chippn{font-size:9px;font-family:'JetBrains Mono',monospace;color:#5a6b7a;background:#eef1f5;border:1px solid #dde3ea;border-radius:3px;padding:0 5px;margin-left:5px}
+.prepchip .chipx{opacity:0;cursor:pointer;color:var(--mut);font-weight:700;margin-left:4px;transition:opacity .1s}
+.prepchip:hover .chipx{opacity:.55}
+.prepchip .chipx:hover{opacity:1;color:var(--bad)}
+.posbtn{background:#fdecea;color:#c0392b;border-color:#f3c9c3}
+.posbtn:hover{background:#fbdcd8;border-color:#e8a89f}
+.posbtn.on{background:#f5bfb8;color:#a02b1e;border-color:#e8a89f;font-weight:700}
+.revertbtn{font-size:11px;padding:4px 9px}
+.revertbtn:hover{color:var(--acc);border-color:var(--acc-bd)}
+.slotmeta{grid-column:2;font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace;margin-top:-4px}
+.sethead{padding:8px 12px;background:var(--panel2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.setname{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:.05em;color:var(--txt)}
+.settags{display:flex;gap:6px;align-items:center}
+.tag{font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:3px;text-transform:uppercase}
+.tag.tarmac{background:#e8eef9;color:#2b5aa6;border:1px solid #c5d5ef}
+.tag.gravel{background:#f5ecdf;color:#8a5a17;border:1px solid #e6d2ad}
+.tag.fluid{background:#eef1f0;color:var(--mut);border:1px solid var(--line)}
+.tag.fluid-halo{background:#e7f1fb;color:#1d6fb8;border:1px solid #bcdcf5}
+.tag.fluid-castrol{background:#e9f8ef;color:#1f8a4c;border:1px solid #bfe6cd}
+.pntoggle.on{background:#d7f0ea;color:#0d7a68;border-color:#a3ddd0}
+.subtabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.subtabs button.active{background:var(--acc);color:#fff;font-weight:700}
+.loctoggle{display:flex;gap:5px;flex-wrap:wrap}
+.loctoggle button{padding:4px 10px;font-size:11px;font-family:'JetBrains Mono',monospace;border:1px solid var(--line2);background:#fff;color:var(--mut);border-radius:4px}
+.loctoggle button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.warnbar{margin:12px 20px 0;background:var(--warnbg);border:1px solid var(--warnbd);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--warn)}
+.evrow{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.empty{padding:30px;text-align:center;color:var(--faint);font-size:13px}
+.overlay{position:fixed;inset:0;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:20px;width:100%;max-width:500px;max-height:85vh;overflow:auto;box-shadow:0 10px 40px rgba(20,40,30,.18)}
+.mtitle{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--txt);margin-bottom:14px;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.flbl{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;display:block}
+.modal input,.modal select{width:100%}
+.mfoot{display:flex;gap:8px;margin-top:18px;justify-content:flex-end}
+.mfoot.between{justify-content:space-between}
+.hist{max-height:120px;overflow:auto;border:1px solid var(--line);border-radius:4px;margin-top:4px}
+.hist div{display:flex;justify-content:space-between;padding:5px 9px;font-size:12px;border-bottom:1px solid #edf1ef;font-family:'JetBrains Mono',monospace}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;padding:8px 18px;border-radius:6px;font-weight:700;font-size:13px;z-index:60;display:none;box-shadow:0 4px 14px rgba(13,122,77,.35)}
+.loc-car{color:var(--acc);font-weight:700}
+.rowloc{display:flex;gap:3px;flex-wrap:wrap}
+.rowloc button{padding:2px 6px;font-size:10px;font-family:'JetBrains Mono',monospace;border:1px solid var(--line2);background:#fff;color:var(--faint);border-radius:3px;line-height:1.3}
+.rowloc button:hover{border-color:var(--acc);color:var(--mut)}
+.rowloc button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.loccard-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;cursor:pointer;flex-wrap:wrap;gap:8px}
+.loccard-head:hover{background:var(--panel2)}
+.locdetail{padding:4px 14px 12px;border-top:1px solid var(--line)}
+.locgrp{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #eef1ef}
+.locgrp:last-child{border-bottom:none}
+.locgrp-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:4px;white-space:nowrap;min-width:110px;text-align:center}
+.locchips{display:flex;flex-wrap:wrap;gap:5px}
+.locchip{font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 8px;border:1px solid var(--line2);border-radius:4px;background:#fff;color:var(--mut);cursor:pointer}
+.locchip:hover{border-color:var(--acc);color:var(--txt)}
+.locchip small{color:var(--faint)}
+.sninput{display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:5px;overflow:hidden}
+.sninput .snpre{background:var(--panel2);border-right:1px solid var(--line2);padding:7px 9px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap}
+.sninput input{border:none;border-radius:0;flex:1;min-width:0}
+.sninput input:focus{outline:none}
+.setuprow{display:flex;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid #eef1ef}
+.setuprow:last-child{border-bottom:none}
+.setupgrp{padding:8px 0;border-bottom:1px solid #eef1ef}
+.setupgrp:last-child{border-bottom:none}
+.prephead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
+.cwtag{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--acc)}
+.carbadge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.05em;background:#23302a;color:#fff;padding:2px 8px;border-radius:4px}
+.prepbody{padding:6px 14px 12px}
+.prepgrp{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eef1ef}
+.prepgrp:last-child{border-bottom:none}
+.prepgrp-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:4px;white-space:nowrap;min-width:120px;text-align:center}
+.prepchips{display:flex;flex-wrap:wrap;gap:6px}
+.prepgrp-add{border:1px dashed var(--line2);background:#fff;color:var(--mut);font-weight:700;font-size:12px;line-height:1;padding:3px 7px;border-radius:4px;cursor:pointer;align-self:flex-start}
+.prepgrp-add:hover{border-color:var(--acc);color:var(--acc);background:#f5f8ff}
+.prepgrp-empty{font-size:11px;color:var(--faint);font-style:italic;align-self:center}
+.prepchip{font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border:1px solid var(--line2);border-radius:4px;background:#fff;color:var(--txt);display:inline-flex;align-items:center;gap:6px}
+.prepchip small{color:var(--dim)}
+.mcsub{margin-left:6px;font-family:system-ui,sans-serif;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#e3edfa;color:#1c64a8;border:1px solid #c5d9ef;border-radius:3px;padding:1px 5px}
+.prepchip b{cursor:pointer;color:var(--bad);font-weight:700;padding:0 2px}
+.prepchip b:hover{color:#7a2018}
+.prepsection{padding:8px 0;border-bottom:1px solid #eef1ef}
+.prepsection:last-child{border-bottom:none}
+.prepsec-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.prepsec-lbl.oncar{color:#157a47}
+.prepsec-lbl.spare{color:#9a6b07}
+.picksearch{width:100%;box-sizing:border-box;margin:0 0 8px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit}
+.picksearch:focus{outline:none;border-color:var(--acc)}
+.picklist{max-height:50vh;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:6px;margin-top:4px}
+.pickgrouphead{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);position:sticky;top:0;z-index:1}
+.pickgcount{background:#e6eaef;color:#5a6b7a;border-radius:999px;padding:0 7px;font-size:10px;font-weight:700}
+.pickrow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #eef1ef;cursor:pointer;font-size:12px}
+.pickrow:last-child{border-bottom:none}
+.pickrow:hover{background:var(--panel2)}
+.pickrow input{flex:0 0 auto;width:16px;height:16px}
+.picksn{flex:1 1 55%;min-width:60px;text-align:left;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'JetBrains Mono',monospace}
+.pickmeta{flex:0 1 45%;min-width:0;text-align:right;font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--mut)}
+th .arrow{margin-left:3px;opacity:.7}
+tbody tr.row-ready{background:#f3fbf6}
+tbody tr.row-spare{background:#f2f8fe}
+tbody tr.row-anr{background:#fefaf0}
+tbody tr.row-dev{background:#f8f4fe}
+.row-tolocate{background:#f1f4f6}
+tbody tr.row-return{background:#f2fbfc}
+tbody tr.row-forsale{background:#fdf7f2}
+tbody tr.row-scrap{background:#fdf3f2}
+tbody tr.row-ready:hover{background:#e9f7ef}
+tbody tr.row-spare:hover{background:#e7f1fc}
+tbody tr.row-anr:hover{background:#fcf3da}
+tbody tr.row-dev:hover{background:#f1e9fb}
+tbody tr.row-return:hover{background:#e6f7f8}
+tbody tr.row-forsale:hover{background:#fdeee2}
+tbody tr.row-scrap:hover{background:#fbe4e2}
+.statuschips{display:flex;gap:5px;align-items:center;flex-wrap:wrap;width:100%;margin-top:4px}
+.sclabel{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+.schip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);cursor:pointer;letter-spacing:.02em}
+.schip.off{background:#f3f5f4;color:var(--faint);border-color:var(--line);text-decoration:line-through}
+.schip.off:hover{color:var(--mut)}
+.pfilter{font-size:11px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--mut);cursor:pointer}
+.pfilter:hover{border-color:var(--acc)}
+.pfilter.on{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-bd)}
+.note{font-size:12px;color:var(--dim);max-width:260px}
+.cellsel{font-size:11px;font-family:'JetBrains Mono',monospace;padding:2px 5px;border:1px solid var(--line2);border-radius:4px;background:#fff;color:var(--txt);cursor:pointer}
+.cellsel.fl-halo{background:#e7f1fb;color:#1d6fb8;border-color:#bcdcf5}
+.cellsel.fl-castrol{background:#e9f8ef;color:#1f8a4c;border-color:#bfe6cd}
+.speccell{padding:4px 6px}
+.spectag{display:inline-block;font-size:10px;font-weight:600;background:#eef1f0;color:#5a6b62;border:1px solid #dde3e0;border-radius:3px;padding:1px 6px;font-family:'JetBrains Mono',monospace}
+.thistwrap{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.thist{display:inline-block;font-size:9px;font-weight:600;background:#fff4e6;color:#9a5b09;border:1px solid #f0d9b0;border-radius:3px;padding:1px 5px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.thistline{display:flex;align-items:center;gap:6px;padding:4px 12px 8px;flex-wrap:wrap}
+.thistlbl{font-size:9px;font-weight:700;color:var(--faint);letter-spacing:.05em}
+.setedit{font-size:10px;padding:2px 8px;background:#fdeadd;color:#c2570f;border:1px solid #f3cfae;border-radius:4px;cursor:pointer}
+.setedit:hover{background:#fbdcc6}
+#filestatus{font-size:10px;color:var(--faint);font-family:'JetBrains Mono',monospace}
+.navbtn{background:#e3f0fb;color:#1f6fb0;border-color:#bcd8f0;font-size:15px;font-weight:700}
+.navbtn:hover{background:#d4e8f8;border-color:#9cc4e8}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.note{display:none}main,header,nav{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+<header>
+  <div>
+    <div class="title">BRAKE &amp; STEERING <span>EVIDENCE</span></div>
+    <div class="subtitle">Škoda Motorsport · Test Evidence <span id="filestatus"></span></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <div class="filebtns">
+      <button class="navbtn" onclick="undo()" title="Undo (Ctrl+Z)">↶</button>
+      <button class="navbtn" onclick="redo()" title="Redo (Ctrl+Y)">↷</button>
+    </div>
+    <div class="filebtns">
+      <button onclick="saveFile()" title="Save to the current file">Save</button>
+      <button onclick="saveFileAs()" title="Choose where to save a JSON backup">Save as…</button>
+      <button onclick="importFile()" title="Load data from a JSON file">Import…</button>
+    </div>
+    <button class="ghost" onclick="resetData()" title="Restore original data from the Excel">Reset</button>
+    <button onclick="openAddModal()">+ Part</button>
+    <button class="primary" onclick="openEventModal()">+ Event</button>
+  </div>
+</header>
+
+<div id="warnbar" class="warnbar" style="display:none"></div>
+<nav id="nav"></nav>
+</div>
+<main id="main"></main>
+<div id="modals"></div>
+<div id="toast"></div>
+<input type="file" id="importInput" accept=".json,application/json" style="display:none">
+
+<script>
+// ===================== CONSTANTS =====================
+let CARS = ["PT1","PT2","247","252"];
+let LOCS = ["PT1","PT2","247","252","TT","WS","3RD CAGE"];
+let REMOVED_LOC = "WS"; // replaced/uninstalled parts go to the workshop
+const DEFAULT_LOCATIONS = [
+  {name:"PT1",type:"car"},{name:"PT2",type:"car"},{name:"247",type:"car"},{name:"252",type:"car"},
+  {name:"TT",type:"storage"},{name:"WS",type:"storage"},{name:"3RD CAGE",type:"storage"},
+];
+// Planned tests (test calendar) — pre-loaded into the Prep tab
+const DEFAULT_CONFIG = {
+  snPrefix: { rack:"#", pump:"SNK ", caliper:"SNL ", mc:"SNL " },
+  partNumbers: {
+    rack: ["6VS 422 189 D","6VS 422 189 E","6VS 422 189 C"],
+    pump: ["6VT419861A"],
+    caliper: ["6VS 615 125 B","6VS 615 126 B","6VT 615 125 K","6VT 615 126 K","6VS 615 125 D","6VS 615 126 D"],
+    mc: ["6VT 611 019 BA","6VT 611 019 AT","6VT 611 019 CA","6VT 611 019 CB","6VT 611 019 D","6VT 611 019 J","6VS721263A","6VS721263B","6VT721263B"]
+  },
+  diameters: ["19.05/23.8","20.62/25.4","19.05/20.62","20.62/20.62","19.05/25.4","17.8/25.4","20.6/25.4","20.62/19.05","22.2","20.6","19.05","17.8","HB 20.62 / Diff 20.62","HB 19.05 / Diff 20.62","Diff 19.05 / HB 23.8","Diff 19.05 / HB 25.4","Diff 25.4 / HB 20.62","Diff 20.62 / HB 15.9"],
+  seals: ["X771","X751"]
+};
+const PLANNED_PREPS = [
+  {name:"CCAS Laboratory Test", cw:"26CW27", spec:"Tarmac", car:"PT2",     date:"2026-06-29", location:"", notes:"29.6.26–3.7.26"},
+  {name:"France Test",          cw:"26CW27", spec:"Tarmac", car:"PT1+247", date:"2026-06-30", location:"", notes:"30.6.26–3.7.26 · R-O 25.6.26"},
+  {name:"Test Doc. Jaroš Brno", cw:"26CW28", spec:"Tarmac", car:"PT2",     date:"2026-07-07", location:"Brno", notes:"7.7.26–10.7.26"},
+  {name:"Nardo Test (Hot Test)",cw:"26CW30", spec:"Gravel", car:"PT2",     date:"2026-07-23", location:"Nardo", notes:"23.7.26–24.7.26 · R-O 16.7.26"},
+  {name:"SW Test",              cw:"26CW28", spec:"Tarmac", car:"",        date:"2026-07-09", location:"", notes:"9.7.26"},
+  {name:"Polygon",              cw:"26CW28", spec:"Tarmac", car:"PT1+PT2", date:"2026-07-10", location:"", notes:"10.7.26"},
+  {name:"Test Lausitz",         cw:"26CW32", spec:"Tarmac", car:"PT1",     date:"2026-08-04", location:"Lausitzring", notes:"4.8.26 · R-O 30.7.26"},
+  {name:"Serviceability",       cw:"26CW32", spec:"Tarmac", car:"PT1",     date:"2026-08-05", location:"", notes:"5.8.26"},
+  {name:"Test Cold Starts S27 Cesana",cw:"26CW33", spec:"Gravel", car:"PT2", date:"2026-08-11", location:"Cesana", notes:"11.8.26 · R-O FJC"},
+  {name:"CG Test (Gravel) Wolfsburg",cw:"26CW35", spec:"Gravel", car:"",    date:"2026-08-25", location:"Wolfsburg", notes:"25.8.26"},
+  {name:"Gravel Test Scotland", cw:"26CW38", spec:"Gravel", car:"",        date:"2026-09-15", location:"Scotland", notes:"15.9.26"},
+  {name:"SW Test (Oct)",        cw:"26CW41", spec:"Tarmac", car:"",        date:"2026-10-05", location:"", notes:"5.10.26"},
+  {name:"Tarmac Test Italy",    cw:"26CW42", spec:"Tarmac", car:"",        date:"2026-10-12", location:"Italy", notes:"week blocker"},
+  {name:"Gravel Test (week blocker)",cw:"26CW45", spec:"Gravel", car:"",   date:"2026-11-02", location:"", notes:"week blocker"},
+  {name:"Test Monte-Carlo",     cw:"26CW50", spec:"Tarmac", car:"",        date:"2026-12-07", location:"Monte-Carlo", notes:"week blocker"},
+  {name:"FJC 2 Test",           cw:"",        spec:"Gravel", car:"PT X",    date:"", location:"", notes:"date TBD"},
+  {name:"Spain Test",           cw:"",        spec:"Tarmac", car:"PT X",    date:"", location:"", notes:"date TBD"},
+];
+// Rebuild CARS / LOCS / order maps / REMOVED_LOC from data.locations
+function syncLocations(){
+  if(data && (!Array.isArray(data.locations) || !data.locations.length)){
+    data.locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+  }
+  const locs = (data && data.locations) ? data.locations : DEFAULT_LOCATIONS;
+  CARS = locs.filter(l=>l.type==="car").map(l=>l.name);
+  LOCS = locs.map(l=>l.name);
+  LOC_ORDER = Object.fromEntries(LOCS.map((l,i)=>[l,i]));
+  REMOVED_LOC = LOCS.includes("WS") ? "WS" : ((locs.find(l=>l.type==="storage")||{}).name || LOCS[0] || "WS");
+}
+
+// Bulletproof invariant: each car may hold at most ONE rack, ONE servopump,
+// ONE MC per sub-type (tandem/single/hb) and ONE caliper set. Extras are
+// pushed back to the workshop. Returns number of fixes (0 = already clean).
+function enforceSingleSlot(){
+  if(!data || !Array.isArray(data.parts)) return 0;
+  let fixed = 0;
+  CARS.forEach(car=>{
+    ["rack","pump"].forEach(cat=>{
+      const here = data.parts.filter(p=>p.cat===cat && p.loc===car);
+      here.slice(1).forEach(p=>{ p.loc=REMOVED_LOC; fixed++; logChange("removed",p.sn,car,REMOVED_LOC,"auto-fixed duplicate "+cat); });
+    });
+    ["tandem","clutch","hb"].forEach(sub=>{
+      const here = data.parts.filter(p=>p.cat==="mc" && p.sub===sub && p.loc===car);
+      here.slice(1).forEach(p=>{ p.loc=REMOVED_LOC; fixed++; logChange("removed",p.sn,car,REMOVED_LOC,"auto-fixed duplicate MC "+sub); });
+    });
+    const setsHere = [...new Set(data.parts.filter(p=>p.cat==="caliper" && p.loc===car).map(p=>p.set))];
+    setsHere.slice(1).forEach(os=>{
+      data.parts.forEach(p=>{ if(p.cat==="caliper" && p.set===os && p.loc===car) p.loc=REMOVED_LOC; });
+      fixed++; logChange("removed",os,car,REMOVED_LOC,"auto-fixed duplicate caliper set");
+    });
+  });
+  return fixed;
+}
+const STATUSES = ["READY","SPARE","ACTIVE-NOT READY","DEV TOPIC","TO-LOCATE","RETURN TO STORE","FOR SALE","NOT ACTIVE / SCRAP"];
+const CATS = [
+  {id:"caliper",label:"Calipers"},
+  {id:"mc",label:"Master Cylinders"},
+  {id:"rack",label:"Steering Racks"},
+  {id:"pump",label:"Servopumps"},
+];
+const MC_SUB_SHORT = { tandem:"pedalbox", clutch:"clutch", hb:"handbrake" };
+// structured option lists
+const PLUG_SIZES = ["", "4.35", "4.5", "4.8", "5.0", "?"];
+const RACK_HOSES = ["", "Test", "Rally", "Not equipped"];
+const PUMP_HOSES = ["", "Rally", "Test"];
+const TANK_STATES = ["", "ON", "OFF"];
+const YESNO = ["", "Yes", "No"];
+const CAL_FLUIDS = ["", "Halo", "Castrol"];
+const HOSE_SPEC = ["", "Gravel", "Tarmac", "None"];
+const TEST_RALLY = ["", "Test", "Rally"];
+const MC_SUBS = [
+  {id:"tandem",label:"Pedalbox (brake)"},
+  {id:"clutch",label:"Clutch (single bore)"},
+  {id:"hb",label:"Handbrake"},
+];
+// One part per slot per car — strictly enforced
+const SLOTS = [
+  ["cal","Caliper set","caliper",null,"caliper"],
+  ["mct","MC Pedalbox","mc","tandem","mc"],
+  ["mcc","MC Clutch","mc","clutch","mc"],
+  ["mch","MC Handbrake","mc","hb","mc"],
+  ["rack","Steering Rack","rack",null,"rack"],
+  ["pump","Servopump","pump",null,"pump"],
+];
+// Limits from the Excel: racks 3000 km, pumps 2500 km, MC 6000 km. Calipers not specified (editable).
+const DEFAULT_LIMITS = {rack:3000,pump:2500,caliper:4000,mc:6000};
+const STATUS_STYLE = {
+  "READY":{bg:"#e3f6ec",fg:"#157a47",bd:"#bfe3d2"},
+  "SPARE":{bg:"#e6f0fa",fg:"#1c64a8",bd:"#c5d9ef"},
+  "ACTIVE-NOT READY":{bg:"#fdf3da",fg:"#9a6b07",bd:"#ecd9a0"},
+  "DEV TOPIC":{bg:"#f1e9fb",fg:"#6d35c4",bd:"#dcc9f2"},
+  "TO-LOCATE":{bg:"#eceff1",fg:"#546e7a",bd:"#cfd8dc"},
+  "RETURN TO STORE":{bg:"#e6f7f8",fg:"#0f7b86",bd:"#c2e7ea"},
+  "FOR SALE":{bg:"#fdeee2",fg:"#b3541e",bd:"#f2d3bd"},
+  "NOT ACTIVE / SCRAP":{bg:"#fbe4e2",fg:"#c0392b",bd:"#f0c4bf"},
+};
+const KEY = "brakes-steering-tracker-v5"; // bumped: single-slot rule + dropdowns
+
+// ===================== SEED DATA (from BRAKES_STEERING_EVIDENCE.xlsm) =====================
+// SEED generated from full Excel incl. hidden rows (archive, 3rd-cage spares, rally sets); normalized-SN duplicates removed.
+const SEED_PARTS = [
+  {id:"p1",cat:"rack",pn:"6VS 422 189 C",sn:"#009",status:"DEV TOPIC",loc:"WS",km:0,comment:"Variable valve",notes:"0 sensors"},
+  {id:"p2",cat:"rack",pn:"6VS 422 189 C",sn:"#010",status:"DEV TOPIC",loc:"WS",km:0,comment:"Variable valve",notes:"0 sensors"},
+  {id:"p3",cat:"rack",pn:"6VS 422 189 D",sn:"#263",status:"SPARE",loc:"WS",km:0,comment:"",notes:"Test program · 0 sensors · no hose"},
+  {id:"p4",cat:"rack",pn:"6VS 422 189 E",sn:"#292",status:"SPARE",loc:"WS",km:0,comment:"From PT2, new internal sealing",notes:"Latest spec rack · serial hose"},
+  {id:"p5",cat:"rack",pn:"6VS 422 189 D",sn:"#059",status:"SPARE",loc:"WS",km:0,comment:"",notes:"After Rally program · no hose"},
+  {id:"p6",cat:"rack",pn:"6VS 422 189 D",sn:"#124",status:"SPARE",loc:"TT",km:0,comment:"Spare in TT, without sensors",notes:"0 sensors"},
+  {id:"p7",cat:"rack",pn:"6VS 422 189 E",sn:"#394",status:"READY",loc:"TT",km:0,comment:"Spare in TT, with sensors",notes:"2 sensors · from car 247"},
+  {id:"p8",cat:"rack",pn:"6VS 422 189 D",sn:"#257",status:"READY",loc:"TT",km:0,comment:"Spare in TT, with sensors",notes:"2 sensors · from PT1"},
+  {id:"p9",cat:"rack",pn:"6VS 422 189 D",sn:"#251",status:"READY",loc:"PT2",km:0,comment:"New, prepared for Finland",notes:"2 sensors · test program"},
+  {id:"p10",cat:"rack",pn:"6VS 422 189 D",sn:"#218",status:"READY",loc:"247",km:0,comment:"New internal sealing",notes:"2 sensors"},
+  {id:"p11",cat:"rack",pn:"6VS 422 189 D",sn:"#014",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"Car #60 SOLD"},
+  {id:"p12",cat:"rack",pn:"6VS 422 189 D",sn:"#018",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"CAR 77A SOLD"},
+  {id:"p13",cat:"rack",pn:"6VS 422 189 D",sn:"#027",status:"NOT ACTIVE / SCRAP",loc:"WS",km:0,comment:"",notes:"Damaged after FJC, cannot repair"},
+  {id:"p14",cat:"pump",pn:"6VT419861A",sn:"SNK 714",status:"READY",loc:"TT",km:0,comment:"spare in TT",notes:"Plug 4.5"},
+  {id:"p15",cat:"pump",pn:"6VT419861A",sn:"SNK 647",status:"READY",loc:"TT",km:0,comment:"spare in TT",notes:"Plug 4.5"},
+  {id:"p16",cat:"pump",pn:"6VT419861A",sn:"SNK 868",status:"READY",loc:"TT",km:0,comment:"spare in TT",notes:"Plug 4.5"},
+  {id:"p17",cat:"pump",pn:"6VT419861A",sn:"SNK 576",status:"ACTIVE-NOT READY",loc:"WS",km:2600,comment:"",notes:"Plug 5.0 · overmileaged"},
+  {id:"p18",cat:"pump",pn:"6VT419861A",sn:"SNK 662",status:"ACTIVE-NOT READY",loc:"WS",km:0,comment:"",notes:"Plug 4.8"},
+  {id:"p19",cat:"pump",pn:"6VT419861A",sn:"SNK 966",status:"ACTIVE-NOT READY",loc:"WS",km:0,comment:"New",notes:"Plug 4.5"},
+  {id:"p20",cat:"pump",pn:"6VT419861A",sn:"SNK 0955",status:"READY",loc:"WS",km:0,comment:"From car 252",notes:"Plug 4.5"},
+  {id:"p21",cat:"pump",pn:"6VT419861A",sn:"SNK 1018",status:"READY",loc:"WS",km:0,comment:"New from PT2 FIA",notes:"Plug 4.5"},
+  {id:"p22",cat:"pump",pn:"6VT419861A",sn:"SNK 960",status:"READY",loc:"PT2",km:0,comment:"Preparation for Finland",notes:"Plug 4.5 · test hose · RS cube · new filter since Finland"},
+  {id:"p23",cat:"pump",pn:"6VT419861A",sn:"SNK 0993",status:"READY",loc:"247",km:0,comment:"",notes:"Plug 4.5 · test hose · RS cube"},
+  {id:"p24",cat:"pump",pn:"6VT419861A",sn:"SNK 0997",status:"READY",loc:"WS",km:0,comment:"",notes:"Plug 4.5 · test hose · PA cube"},
+  {id:"p25",cat:"pump",pn:"6VT419861A",sn:"SN K1013",status:"ACTIVE-NOT READY",loc:"TO-LOCATE",km:0,comment:"need to locate",notes:"Plug ?"},
+  {id:"p26",cat:"pump",pn:"6VT419861A",sn:"SNK 699",status:"ACTIVE-NOT READY",loc:"TO-LOCATE",km:0,comment:"need to locate",notes:""},
+  {id:"p27",cat:"pump",pn:"6VT419861A",sn:"SN K013",status:"NOT ACTIVE / SCRAP",loc:"WS",km:0,comment:"",notes:"Plug 4.35 · SCRAP"},
+  {id:"p28",cat:"pump",pn:"6VT419861A",sn:"SNK0806",status:"NOT ACTIVE / SCRAP",loc:"TO-LOCATE",km:0,comment:"discarded",notes:""},
+  {id:"p29",cat:"pump",pn:"6VT419861A",sn:"SN K582",status:"NOT ACTIVE / SCRAP",loc:"WS",km:0,comment:"",notes:"SCRAP"},
+  {id:"p30",cat:"pump",pn:"6VT419861A",sn:"SNK0744",status:"NOT ACTIVE / SCRAP",loc:"WS",km:0,comment:"old FJC 2024",notes:"STD NF · SCRAP"},
+  {id:"p31",cat:"pump",pn:"6VT419861A",sn:"SN K660",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"Plug 4.35 · SOLD"},
+  {id:"p32",cat:"pump",pn:"6VT419861A",sn:"SN K367",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"SOLD with car 77A"},
+  {id:"p33",cat:"pump",pn:"6VT419861A",sn:"SN K376",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"Scrap after mechanic mistake"},
+  {id:"p34",cat:"pump",pn:"6VT419861A",sn:"SN K568",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"CAR60 SOLD"},
+  {id:"p35",cat:"pump",pn:"6VT419861A",sn:"SNK0861",status:"NOT ACTIVE / SCRAP",loc:"TO-LOCATE",km:0,comment:"",notes:""},
+  {id:"p36",cat:"pump",pn:"6VT419861A",sn:"SNK0889",status:"NOT ACTIVE / SCRAP",loc:"TO-LOCATE",km:0,comment:"",notes:""},
+  {id:"p37",cat:"pump",pn:"6VT419861A",sn:"SNK 0873",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:"Plug 4.5 · CAR77A"},
+  {id:"p38",cat:"pump",pn:"6VT419861A",sn:"SNK 526",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:""},
+  {id:"p39",cat:"pump",pn:"6VT419861A",sn:"SNK 362",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"",notes:""},
+  {id:"p40",cat:"pump",pn:"6VT419861A",sn:"SNK 578",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,comment:"need to locate",notes:""},
+  {id:"p41",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 2495",status:"READY",loc:"TT",km:0,set:"SET 2",pos:"FL",spec:"TARMAC",fluid:"Castrol",comment:"",notes:""},
+  {id:"p42",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 624",status:"READY",loc:"TT",km:0,set:"SET 2",pos:"FR",spec:"TARMAC",fluid:"Castrol",comment:"",notes:""},
+  {id:"p43",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 3669",status:"READY",loc:"TT",km:0,set:"SET 2",pos:"RL",spec:"TARMAC",fluid:"Castrol",comment:"",notes:""},
+  {id:"p44",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 3678",status:"READY",loc:"TT",km:0,set:"SET 2",pos:"RR",spec:"TARMAC",fluid:"Castrol",comment:"",notes:""},
+  {id:"p45",cat:"caliper",pn:"6VS 615 125 B",sn:"SN L289",status:"READY",loc:"TT",km:0,set:"SET 3",pos:"FL",spec:"GRAVEL",fluid:"Halo",comment:"",notes:"05/2026 revision to Halo · spare PT2"},
+  {id:"p46",cat:"caliper",pn:"6VS 615 126 B",sn:"SN L239",status:"READY",loc:"TT",km:0,set:"SET 3",pos:"FR",spec:"GRAVEL",fluid:"Halo",comment:"",notes:"05/2026 revision to Halo · spare PT2"},
+  {id:"p47",cat:"caliper",pn:"6VS 615 125 B",sn:"SN L221",status:"READY",loc:"TT",km:0,set:"SET 3",pos:"RL",spec:"GRAVEL",fluid:"Halo",comment:"",notes:"05/2026 revision to Halo · spare PT2"},
+  {id:"p48",cat:"caliper",pn:"6VS 615 126 B",sn:"SN L225",status:"READY",loc:"TT",km:0,set:"SET 3",pos:"RR",spec:"GRAVEL",fluid:"Halo",comment:"",notes:"05/2026 revision to Halo · spare PT2"},
+  {id:"p49",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 3575",status:"READY",loc:"TT",km:0,set:"SET 4",pos:"FL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p50",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 3588",status:"READY",loc:"TT",km:0,set:"SET 4",pos:"FR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p51",cat:"caliper",pn:"6VT 615 125 K",sn:"SNL 122",status:"READY",loc:"TT",km:0,set:"SET 4",pos:"RL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p52",cat:"caliper",pn:"6VT 615 126 K",sn:"SNL 167",status:"READY",loc:"TT",km:0,set:"SET 4",pos:"RR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p53",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1841",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"SET 5",pos:"FL",fluid:"Castrol",comment:"",notes:"Wanted revision · X751 Optitemp"},
+  {id:"p54",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1872",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"SET 5",pos:"FR",fluid:"Castrol",comment:"",notes:"Wanted revision · X751 Optitemp"},
+  {id:"p55",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1843",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"SET 5",pos:"RL",fluid:"Castrol",comment:"",notes:"Wanted revision · X751 Optitemp"},
+  {id:"p56",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1885",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"SET 5",pos:"RR",fluid:"Castrol",comment:"",notes:"Wanted revision · X751 Optitemp"},
+  {id:"p57",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1850",status:"READY",loc:"247",km:0,set:"SET 8",pos:"FL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p58",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 3585",status:"READY",loc:"247",km:0,set:"SET 8",pos:"FR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p59",cat:"caliper",pn:"6VT 615 125 K",sn:"SNL 186",status:"READY",loc:"247",km:0,set:"SET 8",pos:"RL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p60",cat:"caliper",pn:"6VT 615 126 K",sn:"SNL 162",status:"READY",loc:"247",km:0,set:"SET 8",pos:"RR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p61",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 3172",status:"READY",loc:"TT",km:0,set:"SET 9",pos:"FL",fluid:"Halo",comment:"",notes:"New 05/2026 from V17"},
+  {id:"p62",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 912",status:"READY",loc:"TT",km:0,set:"SET 9",pos:"FR",fluid:"Halo",comment:"",notes:"New 05/2026 from V17"},
+  {id:"p63",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 3573",status:"READY",loc:"TT",km:0,set:"SET 9",pos:"RL",fluid:"Halo",comment:"",notes:"New 05/2026 from V17"},
+  {id:"p64",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 3587",status:"READY",loc:"TT",km:0,set:"SET 9",pos:"RR",fluid:"Halo",comment:"",notes:"New 05/2026 from V17"},
+  {id:"p65",cat:"caliper",pn:"6VT 615 125 K",sn:"SNL 296",status:"READY",loc:"TT",km:0,set:"SET 10",pos:"FL",fluid:"Halo",comment:"",notes:"Old PA test program"},
+  {id:"p66",cat:"caliper",pn:"6VT 615 126 K",sn:"SNL 198",status:"READY",loc:"TT",km:0,set:"SET 10",pos:"FR",fluid:"Halo",comment:"",notes:"Old PA test program"},
+  {id:"p67",cat:"caliper",pn:"6VT 615 125 K",sn:"SNL 033",status:"READY",loc:"TT",km:0,set:"SET 10",pos:"RL",fluid:"Halo",comment:"",notes:"Old PA test program"},
+  {id:"p68",cat:"caliper",pn:"6VT 615 126 K",sn:"SNL 297",status:"READY",loc:"TT",km:0,set:"SET 10",pos:"RR",fluid:"Halo",comment:"",notes:"Old PA test program"},
+  {id:"p69",cat:"caliper",pn:"6VS 615 125 D",sn:"#1",status:"READY",loc:"TT",km:0,set:"SET GEN 2",pos:"FL",fluid:"Halo",comment:"",notes:"Gen2 pistons · revision to Halo 05/2026"},
+  {id:"p70",cat:"caliper",pn:"6VS 615 126 D",sn:"#2",status:"READY",loc:"TT",km:0,set:"SET GEN 2",pos:"FR",fluid:"Halo",comment:"",notes:"Gen2 pistons · revision to Halo 05/2026"},
+  {id:"p71",cat:"caliper",pn:"6VS 615 125 D",sn:"#3",status:"READY",loc:"TT",km:0,set:"SET GEN 2",pos:"RL",fluid:"Halo",comment:"",notes:"Gen2 pistons · revision to Halo 05/2026"},
+  {id:"p72",cat:"caliper",pn:"6VS 615 126 D",sn:"#4",status:"READY",loc:"TT",km:0,set:"SET GEN 2",pos:"RR",fluid:"Halo",comment:"",notes:"Gen2 pistons · revision to Halo 05/2026"},
+  {id:"p73",cat:"caliper",pn:"6VS 615 125 B",sn:"NFR1",status:"READY",loc:"TT",km:0,set:"NF Rec",pos:"FL",fluid:"Castrol",comment:"",notes:"NF recommended set"},
+  {id:"p74",cat:"caliper",pn:"6VS 615 126 B",sn:"NFR2",status:"READY",loc:"TT",km:0,set:"NF Rec",pos:"FR",fluid:"Castrol",comment:"",notes:"NF recommended set"},
+  {id:"p75",cat:"caliper",pn:"6VS 615 125 B",sn:"NFR3",status:"READY",loc:"TT",km:0,set:"NF Rec",pos:"RL",fluid:"Castrol",comment:"",notes:"NF recommended set"},
+  {id:"p76",cat:"caliper",pn:"6VS 615 126 B",sn:"NFR4",status:"READY",loc:"TT",km:0,set:"NF Rec",pos:"RR",fluid:"Castrol",comment:"",notes:"NF recommended set"},
+  {id:"p77",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1703",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET XX (drilled)",pos:"FL",comment:"",notes:"Drilled / new from V17"},
+  {id:"p78",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1654",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET XX (drilled)",pos:"FR",comment:"",notes:"Drilled / new from V17"},
+  {id:"p79",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1694",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET XX (drilled)",pos:"RL",comment:"",notes:"Drilled / new from V17"},
+  {id:"p80",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1633",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET XX (drilled)",pos:"RR",comment:"",notes:"Drilled / new from V17"},
+  {id:"p81",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 3158",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARES V17",pos:"R",comment:"",notes:"Individual spares · drilled / new from V17"},
+  {id:"p82",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 2697",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARES V17",pos:"R",comment:"",notes:"Individual spares · drilled / new from V17"},
+  {id:"p83",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 2471",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARES V17",pos:"L",comment:"",notes:"Individual spares · drilled / new from V17"},
+  {id:"p84",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 2504",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARES V17",pos:"R",comment:"",notes:"Individual spares · drilled / new from V17"},
+  {id:"p85",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 4888",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARES V17",pos:"L",comment:"",notes:"Individual spares · drilled / new from V17"},
+  {id:"p86",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 4889",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARES V17",pos:"L",comment:"",notes:"Individual spares · drilled / new from V17"},
+  {id:"p87",cat:"caliper",pn:"6VS 615 125 B",sn:"PA-FL?",status:"ACTIVE-NOT READY",loc:"3RD CAGE",km:0,set:"SET PA",pos:"FL",fluid:"Castrol",comment:"",notes:"PA spec · X751 Optitemp · 2 corners to locate"},
+  {id:"p88",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL2488",status:"ACTIVE-NOT READY",loc:"3RD CAGE",km:0,set:"SET PA",pos:"FR",fluid:"Castrol",comment:"",notes:"PA spec · X751 Optitemp · 2 corners to locate"},
+  {id:"p89",cat:"caliper",pn:"6VS 615 125 B",sn:"PA-RL?",status:"ACTIVE-NOT READY",loc:"3RD CAGE",km:0,set:"SET PA",pos:"RL",fluid:"Castrol",comment:"",notes:"PA spec · X751 Optitemp · 2 corners to locate"},
+  {id:"p90",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 2485",status:"ACTIVE-NOT READY",loc:"3RD CAGE",km:0,set:"SET PA",pos:"RR",fluid:"Castrol",comment:"",notes:"PA spec · X751 Optitemp · 2 corners to locate"},
+  {id:"p91",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 899",status:"SPARE",loc:"3RD CAGE",km:0,set:"SPARE 899",pos:"R",fluid:"Castrol",comment:"",notes:"Spare right"},
+  {id:"p92",cat:"caliper",pn:"6VS 615 125 B",sn:"NFRX5",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"NF Rec X",pos:"X",comment:"",notes:"Individual NF recommended"},
+  {id:"p93",cat:"caliper",pn:"",sn:"NFRX6",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"NF Rec X",pos:"X",comment:"",notes:"Individual NF recommended"},
+  {id:"p94",cat:"caliper",pn:"",sn:"NFRX7",status:"ACTIVE-NOT READY",loc:"WS",km:0,set:"NF Rec X",pos:"X",comment:"",notes:"Individual NF recommended"},
+  {id:"p95",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1921",status:"READY",loc:"3RD CAGE",km:0,set:"SET SS1/2 (Rally)",pos:"FL",fluid:"Halo P1",comment:"",notes:"Rally spec · X751"},
+  {id:"p96",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1916",status:"READY",loc:"3RD CAGE",km:0,set:"SET SS1/2 (Rally)",pos:"FR",fluid:"Halo P1",comment:"",notes:"Rally spec · X751"},
+  {id:"p97",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1924",status:"READY",loc:"3RD CAGE",km:0,set:"SET SS1/2 (Rally)",pos:"RL",fluid:"Halo P1",comment:"",notes:"Rally spec · X751"},
+  {id:"p98",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1884",status:"READY",loc:"3RD CAGE",km:0,set:"SET SS1/2 (Rally)",pos:"RR",fluid:"Halo P1",comment:"",notes:"Rally spec · X751"},
+  {id:"p99",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 4858",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 247 (cage)",pos:"FL",fluid:"Castrol",comment:"",notes:"Car 247 set"},
+  {id:"p100",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 4552",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 247 (cage)",pos:"FR",fluid:"Castrol",comment:"",notes:"Car 247 set"},
+  {id:"p101",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 4916",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 247 (cage)",pos:"RL",fluid:"Castrol",comment:"",notes:"Car 247 set"},
+  {id:"p102",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 4594",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 247 (cage)",pos:"RR",fluid:"Castrol",comment:"",notes:"Car 247 set"},
+  {id:"p103",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 4944",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 252 (cage)",pos:"FL",fluid:"Castrol",comment:"",notes:"Car 252 set"},
+  {id:"p104",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 4595",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 252 (cage)",pos:"FR",fluid:"Castrol",comment:"",notes:"Car 252 set"},
+  {id:"p105",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 4937",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 252 (cage)",pos:"RL",fluid:"Castrol",comment:"",notes:"Car 252 set"},
+  {id:"p106",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 4566",status:"SPARE",loc:"3RD CAGE",km:0,set:"SET 252 (cage)",pos:"RR",fluid:"Castrol",comment:"",notes:"Car 252 set"},
+  {id:"p107",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 1427",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SPARE (old)",pos:"L",fluid:"Castrol",comment:"",notes:""},
+  {id:"p108",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1880",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SPARE (old)",pos:"R",fluid:"Castrol",comment:"",notes:""},
+  {id:"p109",cat:"caliper",pn:"6VS 615 125 B",sn:"SN L630",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"BFR SET",pos:"L",comment:"",notes:""},
+  {id:"p110",cat:"caliper",pn:"6VS 615 126 B",sn:"SN L643",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"BFR SET",pos:"R",comment:"",notes:""},
+  {id:"p111",cat:"caliper",pn:"6VS 615 125",sn:"SN 49A",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"xx (old)",pos:"L",comment:"",notes:""},
+  {id:"p112",cat:"caliper",pn:"6VS 615 125",sn:"SN 00A",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"xx (old)",pos:"L",comment:"",notes:""},
+  {id:"p113",cat:"caliper",pn:"6VS 615 125",sn:"SN 3918",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"xx (old)",pos:"L",comment:"",notes:""},
+  {id:"p114",cat:"caliper",pn:"6VS 615 126 B",sn:"SN L628",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"xx (old)",pos:"R",comment:"",notes:""},
+  {id:"p115",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 2489",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 1 (old)",pos:"FL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p116",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 2508",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 1 (old)",pos:"FR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p117",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 3174",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 1 (old)",pos:"RL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p118",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 3157",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 1 (old)",pos:"RR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p119",cat:"caliper",pn:"6VS 615 125 B",sn:"SN L1326",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 1 (old)",pos:"RL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p120",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 2672",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 1 (old)",pos:"RR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p121",cat:"caliper",pn:"6VS 615 125 B",sn:"SN L1828",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 2 (old)",pos:"FL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p122",cat:"caliper",pn:"6VS 615 126 B",sn:"SNL 1890",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 2 (old)",pos:"FR",fluid:"Castrol",comment:"",notes:""},
+  {id:"p123",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 2836",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"SET 2 (old)",pos:"RL",fluid:"Castrol",comment:"",notes:""},
+  {id:"p124",cat:"caliper",pn:"6VS 615 125 B",sn:"SNL 2491",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,set:"damaged (old)",pos:"FL",comment:"",notes:"Damaged thread"},
+  {id:"p125",cat:"mc",pn:"6VT 611 019 AT",sn:"SNL 5632",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p126",cat:"mc",pn:"6VT 611 019 AT",sn:"SNL 3748",status:"READY",loc:"WS",km:0,sub:"tandem",fluid:"Halo",comment:"",notes:"19.05/23.8 · Halo, with hoses"},
+  {id:"p127",cat:"mc",pn:"6VT 611 019 P",sn:"SNL 303",status:"ACTIVE-NOT READY",loc:"TT",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"19.05/25.4 · no hoses"},
+  {id:"p128",cat:"mc",pn:"6VT 611 019 AQ",sn:"SNL 882",status:"ACTIVE-NOT READY",loc:"TT",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"17.8/25.4 · no hoses"},
+  {id:"p129",cat:"mc",pn:"6VT 611 019 BA",sn:"SNL 8546",status:"READY",loc:"247",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"19.05/23.8 · Castrol, with hoses"},
+  {id:"p130",cat:"mc",pn:"6VT 611 019 BB",sn:"SNL 5739",status:"READY",loc:"TT",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"19.05/23.8 · spare in TT"},
+  {id:"p131",cat:"mc",pn:"6VT 611 019 CB",sn:"SNL 9200",status:"READY",loc:"TT",km:0,sub:"tandem",fluid:"Halo",comment:"",notes:"Halo, with hoses"},
+  {id:"p132",cat:"mc",pn:"6VT 611 019 BA",sn:"SNL 7519",status:"READY",loc:"PT2",km:0,sub:"tandem",fluid:"Halo",comment:"",notes:"19.05/23.8 · from FIA preinspection"},
+  {id:"p133",cat:"mc",pn:"6VT 611 019 BA",sn:"SNL 8550",status:"READY",loc:"PT1",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"19.05/23.8 · Castrol, with hoses"},
+  {id:"p134",cat:"mc",pn:"6VT 611 019 BA",sn:"SNL 6870",status:"READY",loc:"252",km:0,sub:"tandem",fluid:"Castrol",comment:"",notes:"19.05/23.8 · Castrol, with hoses"},
+  {id:"p135",cat:"mc",pn:"6VT 611 019 BA",sn:"SNL 6886",status:"ACTIVE-NOT READY",loc:"TO-LOCATE",km:0,sub:"tandem",comment:"",notes:"need to find"},
+  {id:"p136",cat:"mc",pn:"6VT 611 019 BB",sn:"SNL 7060",status:"ACTIVE-NOT READY",loc:"TO-LOCATE",km:0,sub:"tandem",comment:"",notes:"need to find"},
+  {id:"p137",cat:"mc",pn:"6VT611019N",sn:"019N-1",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p138",cat:"mc",pn:"6VT611019Q",sn:"L002",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"20.6/25.4 · no hoses"},
+  {id:"p139",cat:"mc",pn:"6VT611019P",sn:"SN L014",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/25.4 · no hoses"},
+  {id:"p140",cat:"mc",pn:"6VT611019S",sn:"SN L124",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"17.8/25.4 · no hoses"},
+  {id:"p141",cat:"mc",pn:"6VT611019AR",sn:"L889",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p142",cat:"mc",pn:"6VT611019AP",sn:"SN L885",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/25.4 · no hoses"},
+  {id:"p143",cat:"mc",pn:"6VT611019AR",sn:"L888",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p144",cat:"mc",pn:"6VT611019N",sn:"019N-2",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p145",cat:"mc",pn:"6VT611019N",sn:"019N-3",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p146",cat:"mc",pn:"6VT611019AK",sn:"SN L001",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"20.62/20.62 · no hoses"},
+  {id:"p147",cat:"mc",pn:"6VT611019AR",sn:"L890",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · no hoses"},
+  {id:"p148",cat:"mc",pn:"6VT611019P",sn:"L167",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"19.05/25.4 · no hoses"},
+  {id:"p149",cat:"mc",pn:"6VT611019S",sn:"SN L003",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"17.8/25.4 · no hoses"},
+  {id:"p150",cat:"mc",pn:"6VT611019AJ",sn:"SN L002b",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"20.62/19.05 · no hoses"},
+  {id:"p151",cat:"mc",pn:"6VT611019AM",sn:"L58c",status:"SPARE",loc:"3RD CAGE",km:0,sub:"tandem",comment:"",notes:"20.62/20.62 · no hoses"},
+  {id:"p152",cat:"mc",pn:"6VT611019BA",sn:"SNL 4039",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · SOLD"},
+  {id:"p153",cat:"mc",pn:"6VT611019BA",sn:"SN L4037",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,sub:"tandem",comment:"",notes:"19.05/23.8 · with hoses, with QC · SOLD"},
+  {id:"p154",cat:"mc",pn:"6VT721263B",sn:"SN L2224",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"single",comment:"",notes:"22.2 · no hoses"},
+  {id:"p155",cat:"mc",pn:"6VS721263B",sn:"SN L6612",status:"READY",loc:"PT2",km:0,sub:"single",comment:"",notes:"22.2"},
+  {id:"p156",cat:"mc",pn:"6VS721263B",sn:"SN L6609",status:"READY",loc:"PT1",km:0,sub:"single",comment:"",notes:"22.2"},
+  {id:"p157",cat:"mc",pn:"6VS721263B",sn:"SN L8199",status:"READY",loc:"247",km:0,sub:"single",comment:"",notes:"22.2 · pedalbox"},
+  {id:"p158",cat:"mc",pn:"6VS721263A",sn:"SN L8604",status:"READY",loc:"247",km:0,sub:"clutch",comment:"",notes:"20.6 · clutch"},
+  {id:"p159",cat:"mc",pn:"6VS721263B",sn:"SN L6835",status:"READY",loc:"252",km:0,sub:"clutch",comment:"",notes:"20.6 · clutch"},
+  {id:"p160",cat:"mc",pn:"6VS721263A",sn:"SN L8434",status:"READY",loc:"252",km:0,sub:"single",comment:"",notes:"22.2 · pedalbox"},
+  {id:"p161",cat:"mc",pn:"6VS721263A",sn:"SNL 5984",status:"READY",loc:"TT",km:0,sub:"single",fluid:"Castrol",comment:"",notes:"22.2 · spare in TT"},
+  {id:"p162",cat:"mc",pn:"6VS721263B",sn:"SNL 7024",status:"READY",loc:"TT",km:0,sub:"clutch",fluid:"Castrol",comment:"",notes:"20.6 · spare in TT"},
+  {id:"p163",cat:"mc",pn:"6VS721263A",sn:"SN L3305",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"clutch",comment:"",notes:"20.6"},
+  {id:"p164",cat:"mc",pn:"6VS721263B",sn:"SN L4231",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"single",comment:"",notes:"22.2"},
+  {id:"p165",cat:"mc",pn:"6VS721263B",sn:"SN L108",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"single",comment:"",notes:"22.2"},
+  {id:"p166",cat:"mc",pn:"6VT721263C",sn:"263C-1",status:"SPARE",loc:"3RD CAGE",km:0,sub:"single",comment:"",notes:"22.2 · no hoses"},
+  {id:"p167",cat:"mc",pn:"6VT721263C",sn:"263C-2",status:"SPARE",loc:"3RD CAGE",km:0,sub:"single",comment:"",notes:"22.2 · no hoses"},
+  {id:"p168",cat:"mc",pn:"6VT711927",sn:"alcon-1",status:"SPARE",loc:"3RD CAGE",km:0,sub:"single",comment:"",notes:"19.05 · alcon hybrid MC MAR5"},
+  {id:"p169",cat:"mc",pn:"6VT711921",sn:"alcon-2",status:"SPARE",loc:"3RD CAGE",km:0,sub:"single",comment:"",notes:"17.8 · alcon hybrid MC MAR5"},
+  {id:"p170",cat:"mc",pn:"6VS721263A",sn:"SNL 3250",status:"SPARE",loc:"3RD CAGE",km:0,sub:"clutch",comment:"",notes:"20.6"},
+  {id:"p171",cat:"mc",pn:"6VS721263A",sn:"SNL 3256",status:"SPARE",loc:"3RD CAGE",km:0,sub:"clutch",comment:"",notes:"20.6"},
+  {id:"p172",cat:"mc",pn:"6VS721263B",sn:"SNL 2907",status:"SPARE",loc:"3RD CAGE",km:0,sub:"single",comment:"",notes:"22.2"},
+  {id:"p173",cat:"mc",pn:"6VT721263A",sn:"SNL 5185",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,sub:"clutch",comment:"",notes:"20.6 · SOLD"},
+  {id:"p174",cat:"mc",pn:"6VT 721 263B",sn:"SN L6606",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,sub:"single",comment:"",notes:"22.2 · SOLD"},
+  {id:"p175",cat:"mc",pn:"6VT 721 263A",sn:"SN L7942",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,sub:"clutch",comment:"",notes:"20.6 · SOLD"},
+  {id:"p176",cat:"mc",pn:"6VT721263B",sn:"SN L2869",status:"NOT ACTIVE / SCRAP",loc:"ARCHIVE",km:0,sub:"single",comment:"",notes:"22.2 · no hoses · SOLD"},
+  {id:"p177",cat:"mc",pn:"6VT 611 019 D",sn:"SN L3513",status:"READY",loc:"PT2",km:0,sub:"hb",fluid:"Halo",comment:"",notes:"HB 20.62 / Diff 20.62 · modified AM index"},
+  {id:"p178",cat:"mc",pn:"6VT 611 019 D",sn:"SN L8526",status:"READY",loc:"PT1",km:0,sub:"hb",fluid:"Castrol",comment:"",notes:"HB 20.62 / Diff 20.62"},
+  {id:"p179",cat:"mc",pn:"6VT 611 019 CA",sn:"SN L7512",status:"READY",loc:"TT",km:0,sub:"hb",comment:"",notes:"Diff 19.05 / HB 23.8 · HBD preload lower · modified-cut pistons"},
+  {id:"p180",cat:"mc",pn:"6VT 611 019 CB",sn:"SN L8923",status:"READY",loc:"TT",km:0,sub:"hb",comment:"",notes:"Diff 25.4 / HB 20.62 · modified-cut pistons"},
+  {id:"p181",cat:"mc",pn:"6VT 611 019 D",sn:"SN L9510",status:"READY",loc:"TT",km:0,sub:"hb",comment:"",notes:"HB 19.05 / Diff 20.62"},
+  {id:"p182",cat:"mc",pn:"6VT 611 019 J",sn:"SN L0001",status:"READY",loc:"TT",km:0,sub:"hb",comment:"",notes:"Diff 20.62 / HB 15.9 · modified-cut pistons"},
+  {id:"p183",cat:"mc",pn:"6VT 611 019 D",sn:"SN L58",status:"ACTIVE-NOT READY",loc:"TT",km:0,sub:"hb",comment:"",notes:"20.62/20.62 · functional - not ready · modified AM index"},
+  {id:"p184",cat:"mc",pn:"6VT 611 019 AP",sn:"SN L886",status:"ACTIVE-NOT READY",loc:"TT",km:0,sub:"hb",comment:"",notes:"Diff 19.05 / HB 25.4 · functional - not ready · Index"},
+  {id:"p185",cat:"mc",pn:"6VT611019AK",sn:"SN L002",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"hb",comment:"",notes:"20.62/20.62 · modified-cut pistons"},
+  {id:"p186",cat:"mc",pn:"6VT 611 019 D",sn:"SN L9511",status:"ACTIVE-NOT READY",loc:"WS",km:0,sub:"hb",comment:"",notes:"19.05/20.62"}
+];
+
+// ===================== STATE =====================
+let data = null;
+let tab = "cars", mcSub = "all", q = "", locF = "", sortKey = "status", sortDir = 1;
+let calCompact = true; // calipers: hide FL/FR/RL/RR position rows, show set header only (default hidden)
+let statusF = ""; // toolbar status filter (single status), "" = all
+let prepShowPN = false; // Test Prep: hide part numbers on chips by default
+let hidePastTests = true; // Test Prep: hide tests already in the past (and from the Prepared column)
+let statusHidden = new Set(["NOT ACTIVE / SCRAP","SPARE","TO-LOCATE"]); // statuses to hide by default (scrap + spare + to-locate)
+let showExtra = false; // EXTRA toggle: Events / Log / Locations hidden by default
+let fileHandle = null; // File System Access API handle for Save
+
+const LS_KEY = KEY;
+let connectedFile = null;           // FileSystemFileHandle for shared data file (Chrome/Edge)
+function hasLS(){ try{ return typeof localStorage!=="undefined"; }catch(e){ return false; } }
+function hasStorage(){ try{ return typeof window!=="undefined" && window.storage; }catch(e){ return false; } }
+async function loadData(){
+  // 1) connected shared data file (if previously linked + permission granted)
+  if(await tryLoadConnectedFile()) return;
+  // 2) Claude in-app storage
+  if(hasStorage()){
+    try{ const r = await window.storage.get(KEY); if(r && r.value){ data = JSON.parse(r.value); return; } }catch(e){}
+  }
+  // 3) localStorage (standalone file on a PC — persists per machine/browser)
+  if(hasLS()){
+    try{ const v = localStorage.getItem(LS_KEY); if(v){ data = JSON.parse(v); return; } }catch(e){}
+  }
+  data = freshData();
+}
+function freshData(){
+  const preps = PLANNED_PREPS.map((x,i)=>({id:"prep_seed"+i, status:"Planning", partIds:[], ...x}));
+  const d = JSON.parse(JSON.stringify({parts:SEED_PARTS, events:[], limits:DEFAULT_LIMITS, log:[], locations:DEFAULT_LOCATIONS, preps, config:DEFAULT_CONFIG}));
+  d.parts.forEach(p=>{ if(p.cat==="mc") p.sub = mcSubFor(p); });   // correct MC sub-types at source
+  return d;
+}
+// ---- Undo / Redo (snapshot stack) ----
+let history = [], histIndex = -1, restoring = false;
+const DATA_PATCH = 12; // bump when adding a new batch of one-time data corrections
+const TEST_HIST = {"short":["CW22 Barum","CW24 Finland","CW27 Twisty FR","CW27 CCAS","CW28 Brno","CW30 Nardo","CW29 Brake ducts","CW32 Rally Sim","CW34 FJC"],"full":["26CW22 Tarmac Barum","26CW24 Gravel Finland","26CW27 Tarmac Twisty France","26CW27 CCAS Tarmac","26CW28 Doc. Jaroš Brno Tarmac","26CW30 Test Nardo Gravel","26CW29 Doc. Jaroš Brake Ducts Tarmac","26CW32 Rally Sim Gravel Lausitz","26CW34 FJC Gravel Test"],"cal":{"NF Rec":[{"i":0,"m":"Y"},{"i":2,"m":"SPARE"}],"SET 10":[{"i":1,"m":"SPARE PT2"}],"SET 2":[{"i":0,"m":"Y"},{"i":2,"m":"247"}],"SET 3":[{"i":1,"m":"SPARE PT2"},{"i":2,"m":"SPARE PT1 - change hoses"}],"SET 4":[{"i":0,"m":"Y"},{"i":1,"m":"SPARE 247"}],"SET 5":[{"i":2,"m":"SPARE PT1 - change hoses"},{"i":5,"m":"PT2 Super Spare"}],"SET 8":[{"i":0,"m":"Y"},{"i":1,"m":"247"}],"SET 9":[{"i":1,"m":"SPARE PT2"},{"i":2,"m":"SPARE PT1 - change hoses"},{"i":6,"m":"PT1 Tarmac"}],"SET GEN 2":[{"i":0,"m":"Y"},{"i":1,"m":"PT2"},{"i":2,"m":"PT1"},{"i":5,"m":"PT2 Spare"},{"i":7,"m":"PT2 Spare"},{"i":8,"m":"PT2 Spare"}],"SET GEN 2 #5-8":[{"i":2,"m":"SPARE"},{"i":5,"m":"PT2 Main Gravel"},{"i":7,"m":"PT2 Main Gravel"},{"i":8,"m":"PT2 Main Gravel"}],"SET GEN 2 #9-12":[{"i":2,"m":"SPARE"}],"SET SS1/2 (Rally)":[{"i":3,"m":"PT2"},{"i":4,"m":"PT2"},{"i":7,"m":"SPARE"}]},"mc":{"SNL0001":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL051":[{"i":5,"m":"TT"},{"i":7,"m":"TT"}],"SNL108":[{"i":7,"m":"TT"}],"SNL303":[{"i":2,"m":"TT"}],"SNL3513":[{"i":1,"m":"PT2"},{"i":3,"m":"PT2"},{"i":4,"m":"PT2"},{"i":5,"m":"PT2"},{"i":8,"m":"PT2"}],"SNL3748":[{"i":3,"m":"PT2"},{"i":4,"m":"PT2"},{"i":5,"m":"PT2 mistake"}],"SNL5739":[{"i":2,"m":"TT"},{"i":5,"m":"TT"},{"i":7,"m":"TT"},{"i":8,"m":"TT"}],"SNL58":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL5984":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL6609":[{"i":2,"m":"PT1"},{"i":7,"m":"PT1"}],"SNL6612":[{"i":1,"m":"PT2"},{"i":3,"m":"PT2"},{"i":4,"m":"PT2"},{"i":5,"m":"PT2"},{"i":8,"m":"PT2"}],"SNL7024":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL7512":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL7519":[{"i":1,"m":"PT2"},{"i":2,"m":"247"},{"i":5,"m":"TT mistake"},{"i":8,"m":"PT2"}],"SNL8199":[{"i":2,"m":"247"}],"SNL8526":[{"i":2,"m":"PT1"},{"i":7,"m":"PT1"}],"SNL8546":[{"i":1,"m":"247"},{"i":2,"m":"TT --> PT2"},{"i":5,"m":"TT"},{"i":7,"m":"TT"},{"i":8,"m":"TT"}],"SNL8550":[{"i":2,"m":"PT1"},{"i":6,"m":"PT1"},{"i":7,"m":"PT1"}],"SNL8604":[{"i":2,"m":"247"}],"SNL882":[{"i":2,"m":"TT"}],"SNL886":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL8923":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}],"SNL9200":[{"i":2,"m":"TT"},{"i":5,"m":"TT"},{"i":7,"m":"TT"},{"i":8,"m":"TT"}],"SNL9510":[{"i":1,"m":"X"},{"i":2,"m":"X"},{"i":7,"m":"TT"}]},"rack":{"#124":[{"i":0,"m":"SPARE"},{"i":2,"m":"TT"},{"i":4,"m":"TT"},{"i":7,"m":"TT"}],"#218":[{"i":1,"m":"247"},{"i":2,"m":"247"}],"#251":[{"i":1,"m":"PT2"},{"i":2,"m":"PT1"}],"#257":[{"i":2,"m":"TT"},{"i":5,"m":"PT2"},{"i":8,"m":"PT2"}],"#263":[{"i":7,"m":"PT1"}],"#292":[{"i":3,"m":"PT2"},{"i":4,"m":"PT2"}],"#394":[{"i":0,"m":"SPARE"},{"i":2,"m":"TT"},{"i":4,"m":"TT"},{"i":7,"m":"TT"}]},"pump":{"SNK0955":[{"i":3,"m":"PT2"},{"i":4,"m":"PT2"}],"SNK0993":[{"i":1,"m":"247"}],"SNK0997":[{"i":0,"m":"247"}],"SNK1018":[{"i":7,"m":"PT1"}],"SNK647":[{"i":0,"m":"TT"},{"i":1,"m":"TT"},{"i":2,"m":"TT"},{"i":5,"m":"TT"}],"SNK714":[{"i":0,"m":"TT"},{"i":1,"m":"TT"},{"i":2,"m":"TT"},{"i":5,"m":"TT"}],"SNK868":[{"i":0,"m":"TT"},{"i":1,"m":"TT"},{"i":2,"m":"TT"},{"i":5,"m":"TT"}],"SNK960":[{"i":1,"m":"PT2 new"},{"i":2,"m":"PT1"},{"i":5,"m":"PT2 in"}],"SNK966":[{"i":1,"m":"WS"},{"i":2,"m":"WS --> 247"},{"i":5,"m":"PT2 main"},{"i":8,"m":"PT2 main"}]}};
+// Seed per-part test participation (which tests a part ran on / is prepared for) from the Excel TEST matrix.
+// Calipers matched by SET name; MC/rack/pump by normalised SN. Idempotent: only fills when absent.
+function thNsn(s){ return String(s||"").replace(/\s+/g,"").toUpperCase(); }
+function migrateTestHist(){
+  let n=0;
+  (data.parts||[]).forEach(p=>{
+    if(Array.isArray(p.tests)) return;
+    let rec=null;
+    if(p.cat==="caliper") rec = TEST_HIST.cal[p.set];
+    else if(p.cat==="mc") rec = TEST_HIST.mc[thNsn(p.sn)];
+    else if(p.cat==="rack") rec = TEST_HIST.rack[thNsn(p.sn)];
+    else if(p.cat==="pump") rec = TEST_HIST.pump[thNsn(p.sn)];
+    if(rec){ p.tests = JSON.parse(JSON.stringify(rec)); n++; }
+  });
+  return n;
+}
+function testHistTags(p){
+  if(!p || !Array.isArray(p.tests) || !p.tests.length) return "";
+  return `<span class="thistwrap">`+p.tests.map(t=>{
+    const short=TEST_HIST.short[t.i]||("T"+t.i), full=TEST_HIST.full[t.i]||short;
+    const mark=t.m?(" \u00b7 "+esc(t.m)):"";
+    return `<span class="thist" title="${esc(full)}${t.m?(' \u2014 '+esc(t.m)):''}">${esc(short)}${mark}</span>`;
+  }).join("")+`</span>`;
+}
+// Approx date of each of the 6 tests (used to split "prepared for" vs past).
+const TEST_DATES = ["2026-05-26","2026-06-09","2026-06-30","2026-06-29","2026-07-07","2026-07-23","2026-07-13","2026-08-03","2026-08-17"];
+function isFutureTest(i){ const d=TEST_DATES[i]; if(!d) return true; return d >= new Date().toISOString().slice(0,10); }
+// Chips for tests the part is PREPARED FOR (today or later) — past tests are hidden.
+function futureTestTags(p){
+  if(!p || !Array.isArray(p.tests) || !p.tests.length) return "";
+  const fut = p.tests.filter(t=>isFutureTest(t.i));
+  if(!fut.length) return "";
+  return `<span class="thistwrap">`+fut.map(t=>{
+    const short=TEST_HIST.short[t.i]||("T"+t.i), full=TEST_HIST.full[t.i]||short;
+    const mark=t.m?(" \u00b7 "+esc(t.m)):"";
+    return `<span class="thist" title="${esc(full)}${t.m?(' \u2014 '+esc(t.m)):''}">${esc(short)}${mark}</span>`;
+  }).join("")+`</span>`;
+}
+// Prepared-column chips: future-only when past tests are hidden, otherwise all tests.
+function preparedTags(p){ return hidePastTests ? futureTestTags(p) : testHistTags(p); }
+// Count display units: a caliper SET counts as one (4 corners = 1 unit).
+function unitCount(arr){ const c=arr.filter(p=>p.cat==="caliper"); return (arr.length-c.length)+new Set(c.map(p=>p.set)).size; }
+function migrateLocFix(){
+  // TO-LOCATE is now a STATUS (not a location); ARCHIVE location is removed.
+  let n=0;
+  (data.parts||[]).forEach(p=>{
+    if(p.loc==="TO-LOCATE"){ p.status="TO-LOCATE"; p.loc=(LOCS.includes("WS")?"WS":(LOCS[4]||"WS")); n++; }
+    else if(p.loc==="ARCHIVE"){ p.loc=(LOCS.includes("WS")?"WS":(LOCS[4]||"WS")); n++; }
+  });
+  if(Array.isArray(data.locations)) data.locations = data.locations.filter(l=> l.name!=="TO-LOCATE" && l.name!=="ARCHIVE");
+  return n;
+}
+function applyDataPatches(){
+  const cur = data.patch||0;
+  if(cur < 12){
+    // (a) 26CW29 Brake ducts / 26CW32 Rally Sim / 26CW34 FJC from the v2 workbook.
+    //     migrateTestHist() only seeds parts that have no tests yet, so live
+    //     data needs the new marks merged in explicitly. Existing marks win.
+    (data.parts||[]).forEach(p=>{
+      let rec=null;
+      if(p.cat==="caliper") rec = TEST_HIST.cal[p.set];
+      else if(p.cat==="mc") rec = TEST_HIST.mc[thNsn(p.sn)];
+      else if(p.cat==="rack") rec = TEST_HIST.rack[thNsn(p.sn)];
+      else if(p.cat==="pump") rec = TEST_HIST.pump[thNsn(p.sn)];
+      if(!rec) return;
+      if(!Array.isArray(p.tests)){ p.tests = JSON.parse(JSON.stringify(rec)); return; }
+      const have = new Set(p.tests.map(t=>t.i));
+      rec.forEach(t=>{ if(!have.has(t.i)) p.tests.push({i:t.i,m:t.m}); });
+      p.tests.sort((a,b)=>a.i-b.i);
+    });
+    // (b) parts that are in the v2 workbook but were not in the app yet
+    if(!data.parts.some(p=>p.cat==="mc" && thNsn(p.sn)==="SNL051")){
+      data.parts.push({id:"p12mc051",cat:"mc",sub:"tandem",pn:"6VT 611 019 L",sn:"SNL 051",status:"READY",loc:"TT",km:0,comment:"",dia:"17.8/22.2",fluid:"Halo",hoses:""});
+    }
+    if(!data.parts.some(p=>p.cat==="rack" && thNsn(p.sn)==="#377")){
+      data.parts.push({id:"p12rk377",cat:"rack",pn:"6VS 422 189 E",sn:"#377",status:"RETURN TO STORE",loc:"3RD CAGE",km:0,comment:"New, out of car 247/252 - may be returned to store",hoses:"",sensors:"No"});
+    }
+    if(!data.parts.some(p=>p.cat==="rack" && thNsn(p.sn)==="#098")){
+      data.parts.push({id:"p12rk098",cat:"rack",pn:"6VS 422 189 D",sn:"#098",status:"TO-LOCATE",loc:"WS",km:0,comment:"From ST04 (L. Novak) - status and location to be checked",hoses:"",sensors:""});
+    }
+    // (c) statuses the v2 workbook carries but the app had no word for
+    const S12 = {"#292":"FOR SALE","SNK0997":"FOR SALE","SNK0848":"RETURN TO STORE"};
+    (data.parts||[]).forEach(p=>{
+      const s = S12[thNsn(p.sn)];
+      if(s && (p.cat==="rack"||p.cat==="pump")) p.status = s;
+    });
+  }
+  if(cur < 11){
+    // (a) new parts from the updated Excel evidence
+    if(!data.parts.some(p=>p.cat==="caliper"&&p.set==="SET GEN 2 #5-8")){
+      [["FL","6VS 615 125 B","#5"],["FR","6VS 615 126 B","#6"],["RL","6VS 615 125 B","#7"],["RR","6VS 615 126 B","#8"]].forEach((x,i)=>{
+        data.parts.push({id:"p11a"+i,cat:"caliper",set:"SET GEN 2 #5-8",pos:x[0],pn:x[1],sn:x[2],status:"ACTIVE-NOT READY",loc:"WS",km:0,comment:i===0?"Delivery on Test France Tarmac 26CW27":"",fluid:"Halo",seal:"X771",hoseSpec:"None",spec:"",testRally:""});
+      });
+    }
+    if(!data.parts.some(p=>p.cat==="caliper"&&p.set==="SET GEN 2 #9-12")){
+      [["FL","6VS 615 125 B","#9"],["FR","6VS 615 126 B","#10"],["RL","6VS 615 125 B","#11"],["RR","6VS 615 126 B","#12"]].forEach((x,i)=>{
+        data.parts.push({id:"p11b"+i,cat:"caliper",set:"SET GEN 2 #9-12",pos:x[0],pn:x[1],sn:x[2],status:"ACTIVE-NOT READY",loc:"WS",km:0,comment:i===0?"Delivery on Test France Tarmac 26CW27":"",fluid:"Halo",seal:"X751",hoseSpec:"None",spec:"",testRally:""});
+      });
+    }
+    if(!data.parts.some(p=>p.cat==="pump"&&thNsn(p.sn)==="SNK0848")){
+      data.parts.push({id:"p11p",cat:"pump",pn:"6VT419861A",sn:"SNK 0848",status:"SPARE",loc:"WS",km:0,comment:"NEW - dofas za Finland SNK 0993",plug:"4.5"});
+    }
+    // (b) refresh usage ("where used") from the updated TEST matrix
+    (data.parts||[]).forEach(p=>{ delete p.tests; });
+    migrateTestHist();
+    // (c) last-revision dates from the Excel history sheet (exact dates, per SN)
+    const REV={SNL2489:"2025-01-24",SNL2508:"2025-01-24",SNL3174:"2025-01-24",SNL3157:"2025-01-24",
+      SNL1850:"2025-06-16",SNL624:"2025-06-16",SNL3669:"2025-06-16",SNL3678:"2025-06-16",
+      SNL1841:"2025-06-16",SNL1872:"2025-06-16",SNL1843:"2025-06-16",SNL1885:"2025-06-16",
+      SNL1921:"2025-01-28",SNL1916:"2025-01-28",SNL1924:"2025-01-28",SNL1884:"2025-01-28"};
+    (data.parts||[]).forEach(p=>{ if(p.cat==="caliper"&&p.rev===undefined){ const k=thNsn(p.sn); if(REV[k]) p.rev=REV[k]; } });
+    // month-precision revisions stated in the current sheet comments ("05/2026 revision to Halo")
+    (data.parts||[]).forEach(p=>{ if(p.cat==="caliper"&&!p.rev&&(p.set==="SET 3"||p.set==="SET GEN 2")) p.rev="2026-05"; });
+  }
+  if(cur < 10){
+    // Sensors now has its own column -> drop duplicate "with/without sensors" wording from rack comments.
+    (data.parts||[]).forEach(p=>{
+      if(p.cat!=="rack" || !p.comment) return;
+      const cleaned = String(p.comment)
+        .replace(/[,\u00b7]?\s*(with|without)\s*(pressure\s*)?sensors?/ig,"")
+        .replace(/[,\u00b7]?\s*\d+\s*sensors?/ig,"")
+        .replace(/\s{2,}/g," ")
+        .replace(/^[\s,\u00b7]+|[\s,\u00b7]+$/g,"")
+        .trim();
+      if(cleaned!==p.comment) p.comment=cleaned;
+    });
+  }
+  if(cur < 9){
+    // handbrake master-cylinder bore diameters by Skoda PN variant: DP = 20.62/20.62, DO = 20.62/19.05.
+    // Evidence stored these as generic "...D"; split by SN (from the parts export) and set the precise PN + dia.
+    const DP=["SNL3513","SNL8526","SNL58"], DO=["SNL9510","SNL9511"];
+    (data.parts||[]).forEach(p=>{
+      if(p.cat!=="mc") return;
+      const k=thNsn(p.sn);
+      if(DP.includes(k)){ p.dia="20.62/20.62"; p.pn=p.pn.replace(/\bD\s*$/,"DP"); }
+      else if(DO.includes(k)){ p.dia="20.62/19.05"; p.pn=p.pn.replace(/\bD\s*$/,"DO"); }
+    });
+  }
+  if(cur < 8){
+    // steering racks with test hoses; #292 confirmed no pressure sensors
+    const RH = {"#218":"Test","#251":"Test","#257":"Test","#394":"Test"};
+    (data.parts||[]).forEach(p=>{
+      if(p.cat==="rack"){ const k=thNsn(p.sn); if(RH[k]) p.hoses=RH[k]; if(k==="#292") p.sensors="No"; }
+    });
+  }
+  if(cur < 7){
+    // steering racks marked SPARE -> ACTIVE-NOT READY (spares now hidden by default; racks stay visible)
+    (data.parts||[]).forEach(p=>{ if(p.cat==="rack" && p.status==="SPARE") p.status="ACTIVE-NOT READY"; });
+  }
+  if(cur < 6){
+    // user-confirmed km from the Skoda Motorsport Parts export:
+    // duplicate SNs -> take the higher mileage; GEN 2 calipers + MC L002 confirmed.
+    const KM6 = {
+      "SNL4039":3940.25,   // higher of 3940.25 (NF 077_A) vs 2621.59 (scrapped)
+      "SNL303":326,        // higher of 326 (scrapped) vs 0
+      "L167":664,          // higher of 664 (scrapped) vs 0
+      "SNL002":0,          // AK, confirmed (export row 0 km)
+      "#059":1000,         // rack: higher of 1000 (Dilna) vs 296.73
+      "#1":1559.6,         // GEN 2 caliper FL (export 0001)
+      "#3":1606.99         // GEN 2 caliper RL (export 0003)
+    };
+    (data.parts||[]).forEach(p=>{
+      if(p.cat==="mc"||p.cat==="caliper"||p.cat==="rack"){
+        const k=thNsn(p.sn);
+        if(KM6[k]!==undefined) p.km=KM6[k];
+      }
+    });
+  }
+  if(cur < 5){
+    // km copied from the Skoda Motorsport Parts export (Najezd, km), matched by normalised SN.
+    // Only unambiguous matches included; ambiguous/duplicate-SN rows left for manual review.
+    const KM5 = {
+      // master cylinders (6VT611019*)
+      "SNL3748":87.04,"SNL8546":1551.98,"SNL5739":5518.11,"SNL9200":65.83,"SNL7519":559.08,
+      "SNL8550":970.4,"SNL6870":201.2,"SNL6886":1437.85,"SNL8526":1068.99,"SNL7512":4349.03,
+      "SNL8923":250.69,"SNL9510":43.34,"SNL886":543.39,"SNL124":2313,"SNL001":3622,
+      "SNL882":926,"SNL014":263,"SNL3513":628.03,
+      // brake calipers left (6VS615125*)
+      "SNL1921":130.1,"SNL1427":991.08,"SNL1326":670.11,"SNL2491":537.4,"SNL1828":163,
+      "SNL2489":520.94,"SNL3174":520.94,"SNL2495":1065.97,"SNL3669":3353.75,"SNL1924":184.2,
+      "SNL3575":536.89,"SNL1850":4734.62,
+      // steering racks (6VS422189*)
+      "#010":2340.14,"#394":688.7,"#009":2365.17,"#027":1825.17,"#018":5222.32,"#263":1000,
+      "#124":2707.27,"#218":3593.26,"#014":5379.53,"#292":4293.94,"#257":1699.21
+    };
+    (data.parts||[]).forEach(p=>{
+      if(p.cat==="mc"||p.cat==="caliper"||p.cat==="rack"){
+        const k=thNsn(p.sn);
+        if(KM5[k]!==undefined) p.km=KM5[k];
+      }
+    });
+  }
+  if(cur < 4){
+    // servopump mileage copied from the Skoda Motorsport Parts system export (Najezd, km), matched by SN
+    const PUMP_KM = {"SNK0955":1434,"SNK0997":841,"SNK0993":1642,"SNK662":272,"SNK699":145,"SNK367":1514,"SNK568":354,"SNK362":429,"SNK582":1326,"SNK714":1176,"SNK576":1627,"SNK960":683,"SNK647":712,"SNK0873":2327};
+    (data.parts||[]).forEach(p=>{ if(p.cat==="pump"){ const k=thNsn(p.sn); if(PUMP_KM[k]!==undefined) p.km=PUMP_KM[k]; } });
+  }
+  if(cur < 3){
+    // add upcoming test preps from SM Calendar 260615 (only those not already present by name)
+    data.preps = data.preps||[];
+    const have = new Set(data.preps.map(p=>String(p.name||"").toLowerCase().trim()));
+    let k=0;
+    PLANNED_PREPS.forEach(tp=>{
+      const nm = String(tp.name||"").toLowerCase().trim();
+      if(!have.has(nm)){ data.preps.push({id:"prep_cal"+Date.now()+"_"+(k++), status:"Planning", partIds:[], excludeIds:[], ...tp}); have.add(nm); }
+    });
+  }
+  if(cur < 2){
+    const SEALS = {"SET 2":"X771","SET 3":"X771","SET 4":"X771","SET 5":"X751","SET 8":"X771","SET 9":"X771","SET 10":"X771"};
+    (data.parts||[]).forEach(p=>{ if(p.cat==="caliper" && !p.seal && SEALS[p.set]) p.seal=SEALS[p.set]; });
+  }
+  if(cur < 1){
+    const p993 = (data.parts||[]).find(p=>p.cat==="pump" && p.sn==="SNK 0993");
+    if(p993){ p993.status="NOT ACTIVE / SCRAP"; if(["247","PT1","PT2","252"].includes(p993.loc)) p993.loc=REMOVED_LOC; }
+    const p714 = (data.parts||[]).find(p=>p.cat==="pump" && p.sn==="SNK 714");
+    if(p714){ p714.loc="247"; }
+  }
+  data.patch = Math.max(cur, DATA_PATCH);
+}
+function pushHistory(){
+  if(restoring) return;
+  history = history.slice(0, histIndex+1);
+  history.push(JSON.stringify(data));
+  if(history.length > 80) history.shift();
+  histIndex = history.length - 1;
+}
+function restoreSnapshot(idx){
+  restoring = true;
+  data = JSON.parse(history[idx]);
+  histIndex = idx;
+  syncLocations();
+  try{ Promise.resolve(window.storage.set(KEY, JSON.stringify(data))).catch(()=>{}); }catch(e){}
+  render();
+  restoring = false;
+}
+function undo(){ if(histIndex>0){ restoreSnapshot(histIndex-1); toast("Undone"); } else toast("Nothing to undo"); }
+function redo(){ if(histIndex<history.length-1){ restoreSnapshot(histIndex+1); toast("Redone"); } else toast("Nothing to redo"); }
+
+function saveData(){
+  syncLocations();
+  pushHistory();            // record this change for undo/redo
+  render();                 // update UI immediately — don't wait for storage
+  try{
+    const payload = JSON.stringify(data);
+    if(hasLS()) localStorage.setItem(LS_KEY, payload);
+    if(hasStorage()) Promise.resolve(window.storage.set(KEY, payload)).catch(()=>{});
+    if(connectedFile) scheduleConnectedSave();
+  }catch(e){}
+}
+// ---- Connected shared data file (File System Access API) ----
+let _connTimer = null;
+function scheduleConnectedSave(){
+  clearTimeout(_connTimer);
+  _connTimer = setTimeout(writeConnectedFile, 800); // debounce autosave to the shared file
+}
+async function writeConnectedFile(){
+  if(!connectedFile) return;
+  try{
+    const w = await connectedFile.createWritable();
+    await w.write(JSON.stringify(data, null, 2)); await w.close();
+    setFileStatus("auto-saved · "+connectedFile.name);
+  }catch(e){ setFileStatus("⚠ couldn't auto-save (permission?)"); }
+}
+// IndexedDB to remember the file handle across sessions
+function idbHandle(mode, value){
+  return new Promise((resolve)=>{
+    try{
+      if(typeof indexedDB==="undefined"){ resolve(null); return; }
+      const req = indexedDB.open("bse-store", 1);
+      req.onupgradeneeded = ()=> req.result.createObjectStore("kv");
+      req.onsuccess = ()=>{
+        const db = req.result;
+        const tx = db.transaction("kv", mode==="get"?"readonly":"readwrite");
+        const st = tx.objectStore("kv");
+        const op = mode==="get" ? st.get("dataFile") : st.put(value, "dataFile");
+        op.onsuccess = ()=> resolve(mode==="get"? op.result : true);
+        op.onerror = ()=> resolve(null);
+      };
+      req.onerror = ()=> resolve(null);
+    }catch(e){ resolve(null); }
+  });
+}
+async function connectDataFile(){
+  if(!window.showSaveFilePicker){ toast("Your browser doesn't support linking a file — use Save/Import instead"); return; }
+  try{
+    connectedFile = await window.showSaveFilePicker({
+      suggestedName: "brakes_steering_DATA.json",
+      types:[{description:"JSON data", accept:{"application/json":[".json"]}}]
+    });
+    await idbHandle("put", connectedFile);
+    await writeConnectedFile();
+    setFileStatus("linked · "+connectedFile.name);
+    toast("Linked to "+connectedFile.name+" — changes auto-save here");
+  }catch(e){ if(e.name!=="AbortError") toast("Could not link file"); }
+}
+async function tryLoadConnectedFile(){
+  try{
+    const h = await idbHandle("get");
+    if(!h) return false;
+    const perm = await h.queryPermission({mode:"readwrite"});
+    if(perm!=="granted"){ connectedFile = h; return false; } // need a user gesture to re-grant
+    const f = await h.getFile();
+    const txt = await f.text();
+    const obj = JSON.parse(txt);
+    if(obj && Array.isArray(obj.parts)){
+      data = obj; connectedFile = h; setFileStatus("linked · "+h.name); return true;
+    }
+  }catch(e){}
+  return false;
+}
+async function reloadConnectedFile(){
+  if(!connectedFile){ toast("No linked file"); return; }
+  try{
+    const perm = await connectedFile.requestPermission({mode:"readwrite"});
+    if(perm!=="granted"){ toast("Permission denied"); return; }
+    const f = await connectedFile.getFile();
+    const obj = JSON.parse(await f.text());
+    if(obj && Array.isArray(obj.parts)){ data = obj; syncLocations(); enforceSingleSlot(); render(); toast("Reloaded from "+connectedFile.name); }
+  }catch(e){ toast("Reload failed"); }
+}
+function resetData(){
+  uiConfirm("Reset ALL data to the original Excel snapshot? Events, edits and preps will be lost.", ()=>{ data = freshData(); migrateSNs(); migratePNs(); migrateFields(); mergeNotesToComment(); migrateMcDia(); migrateMcFluid(); migrateMcHoses(); migrateMcSubs(); migrateLocFix(); migrateTestHist(); applyDataPatches(); saveData(); toast("Data reset to Excel snapshot"); }, "Reset");
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.style.display="none", 2600);
+}
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// escape a value for use inside a single-quoted JS string within an HTML attribute
+const jsq = s => String(s??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+
+// ---- History / change log ----
+function logChange(type, sn, from, to, detail){
+  if(!data.log) data.log = [];
+  data.log.unshift({
+    ts: Date.now(),
+    date: new Date().toISOString(),
+    type, sn, from: from||"", to: to||"", detail: detail||""
+  });
+  if(data.log.length>2000) data.log.length = 2000;
+}
+// Reverse one log entry in place (used by the full restore-to-timestamp replay).
+function reverseEntry(e){
+  const isSet = /caliper set/i.test(e.detail||"");
+  if(e.type==="added"){ const part=data.parts.find(p=>p.sn===e.sn); if(part) data.parts=data.parts.filter(p=>p.id!==part.id); return true; }
+  if((e.type==="installed"||e.type==="moved"||e.type==="removed") && e.from){
+    if(isSet){ data.parts.forEach(p=>{ if(p.cat==="caliper" && p.set===e.sn) p.loc=e.from; }); }
+    else { const part=data.parts.find(p=>p.sn===e.sn); if(part) part.loc=e.from; }
+    return true;
+  }
+  return false; // edit / event / deleted / reverted — can't be auto-reversed
+}
+// Switch the whole dataset back to the state at a given log timestamp (keeps the log as history).
+function restoreToTimestamp(ts){
+  const log = data.log||[];
+  const target = log.findIndex(e=>String(e.ts)===String(ts));
+  if(target<0) return;
+  const when = new Date(Number(ts)).toLocaleString();
+  uiConfirm(`Switch ALL parts back to the state at ${when}? Every change made after this point will be undone.`, ()=>{
+    let skipped=0;
+    for(let i=0;i<target;i++){ if(!reverseEntry(log[i])) skipped++; }   // undo everything newer than the target
+    syncLocations(); enforceSingleSlot();
+    logChange("restored", log[target].sn||"\u2014", "", "", "switched to "+when+(skipped?` (${skipped} change(s) couldn't be auto-undone)`:""));
+    saveData(); toast("Switched to the selected version"); setTab("log");
+  });
+}
+
+// ===================== FILE SAVE / SAVE AS / IMPORT =====================
+function exportJSON(){
+  return JSON.stringify({app:"brakes-steering-evidence",version:3,exported:new Date().toISOString(),...data}, null, 2);
+}
+function suggestedName(){
+  return "brakes_steering_evidence_" + new Date().toISOString().slice(0,10) + ".json";
+}
+function setFileStatus(name){
+  document.getElementById("filestatus").textContent = name ? " · file: "+name : "";
+}
+async function saveFileAs(){
+  const content = exportJSON();
+  if(window.showSaveFilePicker){
+    try{
+      fileHandle = await window.showSaveFilePicker({
+        suggestedName: suggestedName(),
+        types:[{description:"JSON data", accept:{"application/json":[".json"]}}]
+      });
+      const w = await fileHandle.createWritable();
+      await w.write(content); await w.close();
+      setFileStatus(fileHandle.name);
+      toast("Saved to "+fileHandle.name); return;
+    }catch(e){
+      if(e.name==="AbortError") return; // user cancelled
+      // fall through to download fallback
+    }
+  }
+  downloadFallback(content);
+}
+async function saveFile(){
+  const content = exportJSON();
+  if(fileHandle){
+    try{
+      const w = await fileHandle.createWritable();
+      await w.write(content); await w.close();
+      toast("Saved to "+fileHandle.name); return;
+    }catch(e){ /* handle lost permission → fall back to Save as */ }
+  }
+  saveFileAs();
+}
+function downloadFallback(content){
+  // Browser/iframe doesn't support the file picker → standard download (browser chooses Downloads folder)
+  const blob = new Blob([content], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = suggestedName();
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast("Downloaded "+a.download+" (file picker not available here)");
+}
+async function importFile(){
+  if(window.showOpenFilePicker){
+    try{
+      const [h] = await window.showOpenFilePicker({
+        types:[{description:"JSON data", accept:{"application/json":[".json"]}}],
+        multiple:false
+      });
+      const f = await h.getFile();
+      await applyImport(await f.text(), f.name);
+      fileHandle = h; setFileStatus(h.name);
+      return;
+    }catch(e){
+      if(e.name==="AbortError") return;
+      // fall through to input fallback
+    }
+  }
+  document.getElementById("importInput").click();
+}
+document.addEventListener("DOMContentLoaded", ()=>{
+  if(typeof window!=="undefined" && window.addEventListener) window.addEventListener("resize", updateStickyOffsets);
+  if(typeof setTimeout!=="undefined") setTimeout(updateStickyOffsets, 60);
+  document.addEventListener("keydown", e=>{
+    if((e.key||"")==="Escape" || (e.key||"")==="Esc"){
+      const m=document.getElementById("modals"); if(m && m.innerHTML.trim()){ closeModal(); e.preventDefault(); }
+      return;
+    }
+    const tag = (e.target && e.target.tagName) || "";
+    if(["INPUT","SELECT","TEXTAREA"].includes(tag)) return; // let fields handle their own undo
+    const k = e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey) && k==="z" && !e.shiftKey){ e.preventDefault(); undo(); }
+    else if((e.ctrlKey||e.metaKey) && (k==="y" || (k==="z" && e.shiftKey))){ e.preventDefault(); redo(); }
+  });
+  document.getElementById("importInput").addEventListener("change", async ev=>{
+    const f = ev.target.files[0]; ev.target.value = "";
+    if(!f) return;
+    await applyImport(await f.text(), f.name);
+  });
+});
+async function applyImport(text, name){
+  let obj;
+  try{ obj = JSON.parse(text); }
+  catch(e){ toast("Import failed: not valid JSON"); return; }
+  if(!obj || !Array.isArray(obj.parts)){ toast("Import failed: missing 'parts' array"); return; }
+  const bad = obj.parts.find(p=>!p.id || !p.cat || p.sn===undefined);
+  if(bad){ toast("Import failed: a part is missing id/cat/sn"); return; }
+  data = {
+    parts: obj.parts,
+    events: Array.isArray(obj.events) ? obj.events : [],
+    limits: (obj.limits && typeof obj.limits==="object") ? {...DEFAULT_LIMITS, ...obj.limits} : {...DEFAULT_LIMITS},
+    log: Array.isArray(obj.log) ? obj.log : [],
+    locations: (Array.isArray(obj.locations) && obj.locations.length) ? obj.locations : JSON.parse(JSON.stringify(DEFAULT_LOCATIONS)),
+    preps: Array.isArray(obj.preps) ? obj.preps : [],
+    config: (obj.config && obj.config.snPrefix && obj.config.partNumbers) ? obj.config : JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
+    patch: obj.patch||0,
+  };
+  syncLocations();
+  const fixes = enforceSingleSlot();
+  const snFixes = migrateSNs(); migratePNs(); migrateFields(); mergeNotesToComment(); migrateMcDia(); migrateMcFluid(); migrateMcHoses(); migrateMcSubs(); migrateLocFix(); migrateTestHist(); applyDataPatches();
+  await saveData();
+  if(fixes||snFixes) toast(`Imported · ${fixes?fixes+" slot fix"+(fixes===1?"":"es"):""}${fixes&&snFixes?" · ":""}${snFixes?snFixes+" SN normalised":""}`);
+  toast(`Imported ${data.parts.length} parts, ${data.events.length} events from ${name}`);
+}
+
+// ===================== HELPERS =====================
+const limitFor = p => data.limits[p.cat] || 9999;
+const pct = p => Math.min(100, Math.round((p.km/limitFor(p))*100));
+const partById = id => data.parts.find(p=>p.id===id);
+
+function badge(s){
+  const st = STATUS_STYLE[s] || STATUS_STYLE["NOT ACTIVE / SCRAP"];
+  return `<span class="badge" style="background:${st.bg};color:${st.fg};border:1px solid ${st.bd}">${esc(s)}</span>`;
+}
+function specTag(spec){
+  if(!spec) return "";
+  const cls = spec.toUpperCase()==="TARMAC" ? "tarmac" : spec.toUpperCase()==="GRAVEL" ? "gravel" : "fluid";
+  return `<span class="tag ${cls}">${esc(spec)}</span>`;
+}
+function fluidTag(f){
+  if(!f) return "";
+  const cls = /halo/i.test(f) ? "fluid-halo" : /castrol/i.test(f) ? "fluid-castrol" : "fluid";
+  return `<span class="tag ${cls}">${esc(f)}</span>`;
+}
+function kmBar(p){
+  const pc = pct(p);
+  return `<div class="kmtxt" ${pc>=100?'style="color:#c0392b;font-weight:700"':(pc>=80?'style="color:#b8860b"':'')}><span>${p.km}</span><span class="max">/ ${limitFor(p)}</span></div>`;
+}
+function locCellHTML(p){
+  // clickable car/location toggles; calipers move the whole set
+  const handler = p.cat==="caliper"
+    ? l => `assignSet('${jsq(p.set)}','${l}',event)`
+    : l => `assignPart('${p.id}','${l}',event)`;
+  return `<div class="rowloc">${LOCS.map(l=>
+    `<button class="${p.loc===l?'on':''}" onclick="${handler(l)}">${l}</button>`).join("")}</div>`;
+}
+function statusTint(status){
+  return ({"READY":"#eef9f1","SPARE":"#eef5fd","ACTIVE-NOT READY":"#fdf6e3","DEV TOPIC":"#f4eefe","TO-LOCATE":"#eef1f3","RETURN TO STORE":"#eaf8f9","FOR SALE":"#fdf2ea","NOT ACTIVE / SCRAP":"#fbe9e6"})[status] || "#fff";
+}
+function statusBorder(status){
+  return ({"READY":"#2e9e5b","SPARE":"#3b82c4","ACTIVE-NOT READY":"#c79a1e","DEV TOPIC":"#8b5cd6","TO-LOCATE":"#78909c","RETURN TO STORE":"#1d99a6","FOR SALE":"#d1802f","NOT ACTIVE / SCRAP":"#d65a4e"})[status] || "var(--line)";
+}
+function rowTintClass(status){
+  return ({
+    "READY":"row-ready",
+    "SPARE":"row-spare",
+    "ACTIVE-NOT READY":"row-anr",
+    "DEV TOPIC":"row-dev",
+    "TO-LOCATE":"row-tolocate",
+    "RETURN TO STORE":"row-return",
+    "FOR SALE":"row-forsale",
+    "NOT ACTIVE / SCRAP":"row-scrap",
+  })[status] || "";
+}
+function hbType(p){
+  if(p.cat!=="mc" || p.sub!=="hb") return "";
+  const pnc = String(p.pn||"").toUpperCase().replace(/[\s.]/g,"");
+  if(/721263A/.test(pnc)) return "Single";
+  if(/611019/.test(pnc)) return "Tandem";
+  return "";
+}
+function specSummary(p){
+  const b=[];
+  if(p.cat==="mc" && p.fluid) b.push(p.fluid);
+  if(p.cat==="mc" && p.hoses==="Yes") b.push("hoses");
+  if(p.cat==="mc" && p.hoses==="No") b.push("no hoses");
+  if(p.cat==="caliper"){ if(p.fluid) b.push(p.fluid); if(p.hoseSpec && p.hoseSpec!=="None") b.push(p.hoseSpec); if(p.testRally) b.push(p.testRally); }
+  return b.join(" · ");
+}
+function partRow(p, showPos){
+  const isCal = p.cat==="caliper";
+  const locCls = CARS.includes(p.loc) ? "loc-car" : "";
+  // calipers are assigned only as a complete set (via the set header) -> plain location text
+  const locCell = isCal
+    ? `<td class="mono ${locCls}" style="font-size:12px" onclick="openEditModal('${p.id}')">${esc(p.loc)||"—"}</td>`
+    : `<td>${locCellHTML(p)}</td>`;
+  return `<tr class="${rowTintClass(p.status)}">
+    ${showPos?`<td class="mono" style="font-size:12px" onclick="openEditModal('${p.id}')">${esc(p.pos||"")}</td>`:""}
+    <td class="mono" style="font-size:12px;white-space:nowrap" onclick="openEditModal('${p.id}')">${esc(p.pn)}</td>
+    <td class="mono" style="font-size:12px;font-weight:700;white-space:nowrap" onclick="openEditModal('${p.id}')">${esc(p.sn)}</td>
+    <td onclick="openEditModal('${p.id}')">${badge(p.status)}</td>
+    ${locCell}
+    <td onclick="openEditModal('${p.id}')">${kmBar(p)}</td>
+    ${specCols(p)}
+    <td class="mono" style="font-size:12px;white-space:nowrap" onclick="openEditModal('${p.id}')">${p.rev?esc(p.rev):'<span style="color:var(--faint)">\u2014</span>'}</td>
+    <td class="prepcell" onclick="openEditModal('${p.id}')">${isCal?"":preparedTags(p)}</td>
+    <td class="note" onclick="openEditModal('${p.id}')">${(p.cat!=="caliper")&&specSummary(p)?`<span class="spectag">${esc(specSummary(p))}</span> `:""}${esc(p.comment||"")}</td>
+  </tr>`;
+}
+// Assign a single part to a location by clicking (enforces one-per-slot on cars)
+function assignPart(id, loc, ev){
+  if(ev) ev.stopPropagation();
+  const p = partById(id); if(!p || p.loc===loc) return;
+  const from = p.loc;
+  if(CARS.includes(loc)){
+    data.parts.forEach(x=>{
+      if(x.id!==id && x.loc===loc && x.cat===p.cat && (p.cat!=="mc" || x.sub===p.sub)){
+        x.loc = REMOVED_LOC; logChange("removed", x.sn, loc, REMOVED_LOC, "displaced by "+p.sn);
+      }
+    });
+  }
+  p.loc = loc;
+  logChange(CARS.includes(loc)?"installed":"moved", p.sn, from, loc, p.cat);
+  saveData(); toast(`${p.sn}: ${from} → ${loc}`);
+}
+// Assign a whole caliper set by clicking
+function assignSet(set, loc, ev){
+  if(ev) ev.stopPropagation();
+  const arr = data.parts.filter(x=>x.cat==="caliper" && x.set===set);
+  if(!arr.length || arr[0].loc===loc) return;
+  const from = arr[0].loc;
+  if(CARS.includes(loc)){
+    data.parts.forEach(x=>{ if(x.cat==="caliper" && x.loc===loc && x.set!==set){ const os=x.set; } });
+    const others = [...new Set(data.parts.filter(x=>x.cat==="caliper"&&x.loc===loc&&x.set!==set).map(x=>x.set))];
+    others.forEach(os=>{
+      data.parts.forEach(x=>{ if(x.cat==="caliper"&&x.set===os) x.loc=REMOVED_LOC; });
+      logChange("removed", os, loc, REMOVED_LOC, "displaced by "+set);
+    });
+  }
+  arr.forEach(x=>x.loc=loc);
+  logChange(CARS.includes(loc)?"installed":"moved", set, from, loc, "caliper set");
+  saveData(); toast(`${set}: ${from} → ${loc}`);
+}
+const STATUS_ORDER = {"READY":0,"SPARE":1,"ACTIVE-NOT READY":2,"DEV TOPIC":3,"TO-LOCATE":4,"RETURN TO STORE":5,"FOR SALE":6,"NOT ACTIVE / SCRAP":7};
+let LOC_ORDER = Object.fromEntries(LOCS.map((l,i)=>[l,i]));
+function cmpVal(p, key){
+  if(key==="status") return STATUS_ORDER[p.status]??9;
+  if(key==="loc") return LOC_ORDER[p.loc]??99;
+  if(key==="km") return p.km;
+  if(key==="pn") return p.pn;
+  return p.sn;
+}
+// default order everywhere: Location, then Status, then SN
+function defaultSort(a,b){
+  return (LOC_ORDER[a.loc]??99)-(LOC_ORDER[b.loc]??99)
+      || (STATUS_ORDER[a.status]??9)-(STATUS_ORDER[b.status]??9)
+      || (a.sn<b.sn?-1:a.sn>b.sn?1:0);
+}
+function filtered(cat, sub){
+  let list = data.parts.filter(p =>
+    p.cat===cat &&
+    (!sub || p.sub===sub) &&
+    !statusHidden.has(p.status) &&
+    (!statusF || p.status===statusF) &&
+    (!locF || p.loc===locF) &&
+    (!q || [p.pn,p.sn,p.loc,p.comment,p.notes,p.set,p.spec,p.fluid,p.seal,(Array.isArray(p.tests)?p.tests.map(t=>(TEST_HIST.short[t.i]||"")+" "+(TEST_HIST.full[t.i]||"")+" "+(t.m||"")).join(" "):"")].join(" ").toLowerCase().includes(q.toLowerCase()))
+  );
+  if(sortKey){
+    list = list.slice().sort((a,b)=>{
+      const av=cmpVal(a,sortKey), bv=cmpVal(b,sortKey);
+      if(av<bv) return -1*sortDir;
+      if(av>bv) return 1*sortDir;
+      return a.sn<b.sn?-1:a.sn>b.sn?1:0;
+    });
+  } else {
+    list = list.slice().sort(defaultSort);
+  }
+  return list;
+}
+
+// ===================== RENDER =====================
+function updateStickyOffsets(){
+  if(typeof document==="undefined") return;
+  const tb = document.getElementById("topbar");
+  if(tb && tb.offsetHeight) document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight+"px");
+}
+function render(){ renderNav(); renderWarn(); renderMain(); updateStickyOffsets(); }
+function renderNav(){
+  const core = [{id:"cars",label:"Overview",cls:"overview"},...CATS.map(c=>({...c,cls:"t-"+c.id})),{id:"prep",label:`Test Prep (${(data.preps||[]).length})`,cls:"t-prep"}];
+  const extra = [
+    {id:"log",label:`Log (${(data.log||[]).length})`},
+    {id:"locations",label:"Locations"},
+    {id:"setup",label:"Setup",cls:"t-setup"},
+  ];
+  const tabs = showExtra ? [...core, ...extra] : core;
+  let html = tabs.map(t =>
+    `<button class="${t.cls||""} ${tab===t.id?'active':''}" onclick="setTab('${t.id}')">${t.label}</button>`).join("");
+  html += `<button class="extra-toggle ${showExtra?'on':''}" onclick="toggleExtra()" title="Show/hide Log and Locations">EXTRA</button>`;
+  document.getElementById("nav").innerHTML = html;
+}
+function toggleExtra(){
+  showExtra = !showExtra;
+  if(!showExtra && ["events","log","locations","setup"].includes(tab)) tab = "cars";
+  render();
+}
+function setTab(t){ tab=t; render(); }
+function renderWarn(){
+  const w = document.getElementById("warnbar");
+  // mileage warning only on a component tab, scoped to that tab's category (not on Overview/others)
+  if(!CATS.some(c=>c.id===tab)){ w.style.display="none"; return; }
+  const over = data.parts.filter(p => p.cat===tab && [...CARS,"TT"].includes(p.loc) && pct(p)>=80);
+  if(over.length){
+    w.style.display="block";
+    w.innerHTML = "⚠ Approaching / over mileage limit: " + over.map(p=>esc(p.sn)).join(", ");
+  } else w.style.display="none";
+}
+function statusChips(){
+  return `<div class="statuschips"><span class="sclabel">Show:</span>${STATUSES.map(st=>{
+    const sty = STATUS_STYLE[st] || STATUS_STYLE["NOT ACTIVE / SCRAP"];
+    const hidden = statusHidden.has(st);
+    return `<button class="schip ${hidden?'off':''}" title="${hidden?'Hidden — click to show':'Shown — click to hide'}"
+      style="${hidden?'':`background:${sty.bg};color:${sty.fg};border-color:${sty.bd}`}"
+      onclick="toggleStatus('${st.replace(/'/g,"\\'")}')">${st}</button>`;
+  }).join("")}</div>`;
+}
+function toggleStatus(st){
+  if(statusHidden.has(st)) statusHidden.delete(st); else statusHidden.add(st);
+  renderMain();
+}
+function toolbarHTML(){
+  const atDefault = !q && !locF && !statusF && (sortKey==="status") && sortDir===1 && statusHidden.size===3 && statusHidden.has("NOT ACTIVE / SCRAP") && statusHidden.has("SPARE") && statusHidden.has("TO-LOCATE");
+  const dirty = !atDefault;
+  return `<div class="toolbar">
+    <input style="min-width:200px" placeholder="Search SN, PN, notes…" value="${esc(q)}" oninput="q=this.value;renderMain()">
+    <select onchange="locF=this.value;renderMain()">
+      <option value="">All locations</option>
+      ${LOCS.map(l=>`<option ${locF===l?'selected':''}>${l}</option>`).join("")}
+    </select>
+    <select onchange="statusF=this.value;renderMain()">
+      <option value="">All statuses</option>
+      ${STATUSES.map(st=>`<option value="${esc(st)}" ${statusF===st?'selected':''}>${esc(st)}</option>`).join("")}
+    </select>
+    <select onchange="sortKey=this.value;renderMain()">
+      <option value="" ${sortKey===""?'selected':''}>Sort: Location + Status</option>
+      <option value="status" ${sortKey==="status"?'selected':''}>Sort: status</option>
+      <option value="loc" ${sortKey==="loc"?'selected':''}>Sort: location</option>
+      <option value="km" ${sortKey==="km"?'selected':''}>Sort: km</option>
+      <option value="sn" ${sortKey==="sn"?'selected':''}>Sort: SN</option>
+    </select>
+    <button onclick="sortDir=(sortDir===1?-1:1);renderMain()" title="Toggle ascending/descending">${sortDir===1?"\u2191 Asc":"\u2193 Desc"}</button>
+    ${dirty?`<button class="ghost" onclick="q='';locF='';statusF='';sortKey='status';sortDir=1;statusHidden=new Set(['NOT ACTIVE / SCRAP','SPARE','TO-LOCATE']);renderMain()">Reset filters</button>`:""}
+    ${tab==="caliper"?`<button class="posbtn ${calCompact?'on':''}" onclick="calCompact=!calCompact;renderMain()" title="Show only set name, spec and location">${calCompact?"\u25B8 Positions hidden":"\u25BE Hide positions"}</button>`:""}
+    <div style="margin-left:auto"><button onclick="openSettings()">\u2699 Settings</button></div>
+    ${statusChips()}
+  </div>`;
+}
+function renderMain(){
+  const m = document.getElementById("main");
+  if(tab==="cars"){ m.innerHTML = carsHTML(); return; }
+  if(tab==="events"){ m.innerHTML = eventsHTML(); return; }
+  if(tab==="log"){ m.innerHTML = logHTML(); return; }
+  if(tab==="locations"){ m.innerHTML = locationsHTML(); return; }
+  if(tab==="prep"){ m.innerHTML = prepHTML(); return; }
+  if(tab==="setup"){ m.innerHTML = setupHTML(); return; }
+  m.innerHTML = toolbarHTML() + inventoryHTML(tab);
+  const si = m.querySelector("input");
+  if(si && q){ si.focus(); si.setSelectionRange(si.value.length, si.value.length); }
+}
+
+// ---------- Overview tab: one dropdown per slot, one part per slot ----------
+function candidatesFor(cat, sub){
+  const order = s => s==="READY"?0 : s==="SPARE"?1 : 2;
+  return data.parts
+    .filter(p => p.cat===cat && (!sub || p.sub===sub) && p.status!=="NOT ACTIVE / SCRAP")
+    .sort((a,b)=>order(a.status)-order(b.status) || a.sn.localeCompare(b.sn));
+}
+function slotCls(key){
+  return ({cal:"sl-caliper",mct:"sl-mc",mcs:"sl-mc",mcc:"sl-mc",mch:"sl-mc",rack:"sl-rack",pump:"sl-pump"})[key]||"";
+}
+function carsHTML(){
+  return `<div class="cars">` + CARS.map(car=>{
+    const mounted = data.parts.filter(p=>p.loc===car);
+    const warn = mounted.some(p=>pct(p)>=80);
+    const slotRows = SLOTS.map(([key,label,cat,sub,tabid])=>{
+      let selectHTML, meta = "";
+      if(cat==="caliper"){
+        const instSets = [...new Set(mounted.filter(p=>p.cat==="caliper").map(p=>p.set))];
+        const current = instSets[0] || "";
+        const allSets = [...new Set(candidatesFor("caliper").map(p=>p.set))].filter(Boolean);
+        selectHTML = `<select class="${current?'':'empty'}" onchange="selectSet('${car}',this.value)">
+          <option value="">— none —</option>
+          ${allSets.map(set=>{
+            const arr = data.parts.filter(p=>p.cat==="caliper"&&p.set===set);
+            const loc = arr[0].loc;
+            const where = loc===car ? "" : CARS.includes(loc) ? " · on "+loc : " · "+loc;
+            const spec = arr[0].spec ? " "+arr[0].spec : "";
+            return `<option value="${esc(set)}" ${loc===car?'selected':''}>${esc(set)}${esc(spec)}${esc(where)}</option>`;
+          }).join("")}
+        </select>`;
+        if(current){
+          const arr = mounted.filter(p=>p.cat==="caliper");
+          const avgKm = arr.length ? Math.round(arr.reduce((a,p)=>a+p.km,0)/arr.length*10)/10 : 0;
+          meta = `${avgKm} km${arr[0].fluid?" · "+esc(arr[0].fluid):""}`;
+        }
+      } else {
+        const inst = mounted.filter(p=>p.cat===cat && (!sub||p.sub===sub));
+        const current = inst[0] || null;
+        selectHTML = `<select class="${current?'':'empty'}" onchange="selectPart('${car}','${cat}','${sub||""}',this.value)">
+          <option value="">— none —</option>
+          ${candidatesFor(cat,sub).map(p=>{
+            const where = p.loc===car ? "" : CARS.includes(p.loc) ? " · on "+p.loc : " · "+p.loc;
+            return `<option value="${p.id}" ${p.loc===car&&p===current?'selected':''}>${esc(p.sn)}${esc(where)}</option>`;
+          }).join("")}
+        </select>`;
+        if(current){ meta = `${current.km}/${limitFor(current)} km${current.notes?" · "+esc(current.notes.split("·")[0].trim()):""}`;
+          if(sub==="hb"){ const t=hbType(current); if(t) meta += ` · <b style="color:#0e7c86">${t} HB</b>`; } }
+        if(inst.length>1) meta += ` · ⚠ ${inst.length} installed — pick one`;
+      }
+      return `<div class="slotrow">
+        <span class="slotlbl ${slotCls(key)}" onclick="event.stopPropagation(); if('${tabid}'==='mc'){mcSub='${sub}';} setTab('${tabid}')" title="Open inventory">${label}</span>
+        ${selectHTML}
+        ${meta?`<span class="slotmeta">${meta}</span>`:""}
+      </div>`;
+    }).join("");
+    return `<div class="card">
+      <div class="carhead"><span class="carnum">${car}</span><span class="mono" style="font-size:11px;color:${warn?'var(--warn)':'var(--dim)'}">${mounted.length} parts${warn?' ⚠':''}</span></div>
+      <div class="carbody">${slotRows}</div>
+    </div>`;
+  }).join("") + `</div>`;
+}
+// Install via dropdown — enforces exactly one part per slot per car
+function selectPart(car, cat, sub, id){
+  // 1) clear the slot on this car
+  data.parts.forEach(x=>{
+    if(x.loc===car && x.cat===cat && (cat!=="mc" || x.sub===sub) && x.id!==id){
+      x.loc = REMOVED_LOC; logChange("removed", x.sn, car, REMOVED_LOC, "slot cleared");
+    }
+  });
+  if(!id){ saveData(); toast(`Slot cleared on ${car} → ${REMOVED_LOC}`); return; }
+  const p = partById(id); if(!p) return;
+  const from = p.loc;
+  p.loc = car;
+  if(from!==car) logChange("installed", p.sn, from, car, cat);
+  saveData(); toast(`${p.sn} installed on ${car}`);
+}
+function selectSet(car, set){
+  const prevSets = [...new Set(data.parts.filter(p=>p.cat==="caliper" && p.loc===car).map(p=>p.set))];
+  prevSets.forEach(ps=>{
+    if(ps!==set){
+      data.parts.forEach(p=>{ if(p.cat==="caliper" && p.set===ps) p.loc = REMOVED_LOC; });
+      logChange("removed", ps, car, REMOVED_LOC, "caliper slot cleared");
+    }
+  });
+  if(!set){ saveData(); toast(`Caliper slot cleared on ${car} → ${REMOVED_LOC}`); return; }
+  const arr = data.parts.filter(p=>p.cat==="caliper" && p.set===set);
+  const from = arr[0] ? arr[0].loc : "";
+  arr.forEach(p=>p.loc=car);
+  if(from!==car) logChange("installed", set, from, car, "caliper set");
+  saveData(); toast(`${set} installed on ${car}`);
+}
+
+// ---------- Inventory ----------
+function sortBy(key){
+  if(sortKey===key){ sortDir = -sortDir; }
+  else { sortKey = key; sortDir = 1; }
+  renderMain();
+}
+function arrow(key){ return sortKey===key ? `<span class="arrow">${sortDir===1?"\u2191":"\u2193"}</span>` : ""; }
+function specHead(cat){
+  if(cat==="rack") return `<th>Hoses</th><th>Sensors</th>`;
+  if(cat==="pump") return `<th>Plug</th><th>Hose</th><th>Steering tank</th>`;
+  if(cat==="mc") return `<th>\u00d8 mm</th><th>Fluid</th><th>Hoses</th>`;
+  if(cat==="caliper") return "";
+  return "";
+}
+function selCell(p, field, opts, labels, tintMap){
+  const cur = p[field]||"";
+  const tint = (tintMap&&tintMap[cur])?(" "+tintMap[cur]):"";
+  const o = opts.map(v=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc((labels&&labels[v]!==undefined)?labels[v]:(v||"\u2014"))}</option>`).join("");
+  return `<td class="speccell" onclick="event.stopPropagation()"><select class="cellsel${tint}" onchange="setPartField('${p.id}','${field}',this.value)">${o}</select></td>`;
+}
+function specCols(p){
+  const td = v => `<td class="mono" style="font-size:12px;white-space:nowrap" onclick="openEditModal('${p.id}')">${v?esc(v):'<span style="color:var(--faint)">\u2014</span>'}</td>`;
+  if(p.cat==="rack") return selCell(p,"hoses",RACK_HOSES) + selCell(p,"sensors",YESNO);
+  if(p.cat==="pump") return selCell(p,"plug",PLUG_SIZES) + selCell(p,"hoses",PUMP_HOSES) + selCell(p,"tank",TANK_STATES);
+  if(p.cat==="mc") return td(p.dia) + selCell(p,"fluid",CAL_FLUIDS,null,{Halo:"fl-halo",Castrol:"fl-castrol"}) + selCell(p,"hoses",["","Yes","No"],{"":"\u2014","Yes":"Installed","No":"Not installed"});
+  if(p.cat==="caliper") return "";
+  return "";
+}
+function setPartField(id, field, value){
+  const p = partById(id); if(!p || p[field]===value) return;
+  p[field]=value; saveData(); renderMain();
+}
+function headRow(showPos, cat){
+  cat = cat || tab;
+  const h = (key,label)=>`<th class="sortable" onclick="sortBy('${key}')">${label}${arrow(key)}</th>`;
+  return `<tr>${showPos?'<th>Pos</th>':''}${h('pn','PN')}${h('sn','SN')}${h('status','Status')}${h('loc','Location')}${h('km','KM')}${specHead(cat)}<th>Revision</th><th>Prepared</th><th>Notes</th></tr>`;
+}
+function inventoryHTML(cat){
+  if(cat==="caliper"){
+    const POS_ORDER = {FL:0,FR:1,RL:2,RR:3,L:4,R:5,X:6};
+    const list = filtered("caliper"); // applies status/location/search filters
+    const setsMap = {};
+    list.forEach(p=>{ (setsMap[p.set||"—"] = setsMap[p.set||"—"]||[]).push(p); });
+    let entries = Object.entries(setsMap);
+    // header clicks sort the SET CARDS; default = location then status
+    if(sortKey){
+      const setVal = arr => {
+        if(sortKey==="km") return arr.reduce((a,p)=>a+p.km,0)/arr.length;
+        if(sortKey==="sn") return arr[0].set;
+        return cmpVal(arr[0], sortKey);
+      };
+      entries.sort((a,b)=>{ const av=setVal(a[1]), bv=setVal(b[1]); return av<bv?-1*sortDir : av>bv?1*sortDir : 0; });
+    } else {
+      entries.sort((a,b)=> (LOC_ORDER[a[1][0].loc]??99)-(LOC_ORDER[b[1][0].loc]??99)
+        || (STATUS_ORDER[a[1][0].status]??9)-(STATUS_ORDER[b[1][0].status]??9)
+        || (a[0]<b[0]?-1:a[0]>b[0]?1:0));
+    }
+    if(!entries.length) return `<div class="card"><div class="empty">No parts match the filter.</div></div>`;
+    return entries.map(([set,arr])=>{
+      const rows = arr.slice().sort((a,b)=>(POS_ORDER[a.pos]??9)-(POS_ORDER[b.pos]??9));
+      const tintStyle = calCompact ? ` style="background:${statusTint(arr[0].status)};border-left:4px solid ${statusBorder(arr[0].status)};cursor:pointer"` : "";
+      const headClick = calCompact ? ` onclick="openSetEditModal('${jsq(set)}')" title="Click to edit the whole set"` : "";
+      return `<div class="card"${tintStyle}>
+      <div class="sethead">
+        <div class="settags"${headClick}>
+          <span class="setname">${esc(set)}</span>
+          ${fluidTag(arr[0].fluid)}
+          ${arr.every(x=>x.status==="READY")?`<span class="tag" style="background:#e7f6ec;color:#1d9e63;border:1px solid #b8e3c6">ready</span>`:""}
+          ${arr[0].rev?`<span class="tag" style="background:#eef1f5;color:#5b6b84;border:1px solid #d4dbe6" title="Last revision">rev ${esc(arr[0].rev)}</span>`:""}
+          ${(arr[0].hoseSpec&&arr[0].hoseSpec!=="None")?specTag(arr[0].hoseSpec):""}
+          ${arr[0].testRally?`<span class="tag" style="background:#eef1f5;color:#475569;border:1px solid #d7dee7">${esc(arr[0].testRally)}</span>`:""}
+          ${arr[0].seal?`<span class="tag" style="background:#fff4e6;color:#9a5b09;border:1px solid #f0d9b0">Seal ${esc(arr[0].seal)}</span>`:""}
+          <button class="setedit" onclick="event.stopPropagation();openSetEditModal('${jsq(set)}')" title="Edit the whole set at once">edit set</button>
+        </div>
+        <div class="loctoggle">${LOCS.map(l=>`<button class="${arr[0].loc===l?'on':''}" onclick="event.stopPropagation();moveSet('${jsq(set)}','${l}')">${l}</button>`).join("")}</div>
+      </div>
+      ${preparedTags(arr[0])?`<div class="thistline"><span class="thistlbl">PREPARED FOR</span>${preparedTags(arr[0])}</div>`:""}
+      ${calCompact?"":`<table><thead>${headRow(true)}</thead>
+      <tbody>${rows.map(pp=>partRow(pp,true)).join("")}</tbody></table>`}
+    </div>`;}).join("");
+  }
+  if(cat==="mc"){
+    const subtabs = `<div class="subtabs">
+      <button class="${mcSub==="all"?'active':''}" onclick="mcSub='all';renderMain()">All</button>
+      ${MC_SUBS.map(s=>`<button class="${mcSub===s.id?'active':''}" onclick="mcSub='${s.id}';renderMain()">${s.label}</button>`).join("")}
+    </div>`;
+    if(mcSub==="all"){
+      const groups = MC_SUBS.map(sg=>{
+        const list = filtered("mc", sg.id);
+        if(!list.length) return "";
+        return `<thead><tr><th colspan="11" style="color:var(--txt);font-size:12px;background:var(--panel2)">${sg.label} (${list.length})</th></tr>
+          ${headRow(false)}</thead>
+          <tbody>${list.map(p=>partRow(p,false)).join("")}</tbody>`;
+      }).join("");
+      const total = filtered("mc").length;
+      return `<div class="card">${subtabs}
+        <table>${groups}</table>
+        ${total?"":'<div class="empty">No parts match the filter.</div>'}
+      </div>`;
+    }
+    const list = filtered("mc", mcSub);
+    return `<div class="card">${subtabs}
+      <table><thead>${headRow(false)}</thead>
+      <tbody>${list.map(p=>partRow(p,false)).join("")}</tbody></table>
+      ${list.length?"":'<div class="empty">No parts match the filter.</div>'}
+    </div>`;
+  }
+  const list = filtered(cat, null);
+  return `<div class="card">
+    <table><thead>${headRow(false)}</thead>
+    <tbody>${list.map(p=>partRow(p,false)).join("")}</tbody></table>
+    ${list.length?"":'<div class="empty">No parts match the filter.</div>'}
+  </div>`;
+}
+function eventsHTML(){
+  if(!data.events.length) return `<div class="card"><div class="empty">No events yet. Log a test or rally with the "+ Event" button.</div></div>`;
+  return data.events.map(ev=>`<div class="evrow">
+    <div><div style="font-weight:600;font-size:14px">${esc(ev.name)}</div>
+    <div class="mono" style="font-size:12px;color:var(--dim)">${esc(ev.cw)} · ${esc(ev.date)}</div></div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <span class="mono" style="color:var(--acc);font-weight:700">${esc(ev.car)}</span>
+      <span class="mono" style="color:#1d9e63">+${ev.km} km</span>
+      <span style="font-size:11px;color:var(--dim)">${ev.partIds.length} parts</span>
+    </div>
+  </div>`).join("");
+}
+function logHTML(){
+  const log = data.log||[];
+  const head = `<div class="toolbar" style="margin-bottom:10px">
+    <span style="font-size:12px;color:var(--mut)">${log.length} change${log.length===1?"":"s"} recorded</span>
+    ${log.length?`<button class="ghost" onclick="clearLog()">Clear log</button>`:""}
+  </div>`;
+  if(!log.length) return head + `<div class="card"><div class="empty">No changes logged yet. Installing, moving, editing or logging events will appear here.</div></div>`;
+  const typeColor = {installed:"#157a47", moved:"#1c64a8", removed:"#b3266b", edit:"#9a6b07", added:"#6d35c4", deleted:"#c0392b", event:"#0d7a4d"};
+  const rows = log.map((e,idx)=>{
+    const dt = new Date(e.ts);
+    const when = dt.toLocaleDateString()+" "+dt.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    const col = typeColor[e.type]||"#4d5e56";
+    const move = (e.from||e.to) ? `<span class="mono" style="font-size:11px;color:var(--mut)">${esc(e.from)||"—"} <span style="color:var(--faint)">\u2192</span> ${esc(e.to)||"—"}</span>` : "";
+    const action = idx===0
+      ? `<span class="badge" style="background:#eef1f0;color:#5a6b62;border:1px solid #dde3e0">current</span>`
+      : `<button class="ghost revertbtn" onclick="restoreToTimestamp('${e.ts}')" title="Switch all parts back to the state at this point in time">\u21A9 Restore</button>`;
+    return `<tr>
+      <td class="mono" style="font-size:11px;color:var(--dim);white-space:nowrap">${when}</td>
+      <td><span class="badge" style="background:${col}1a;color:${col};border:1px solid ${col}55">${esc(e.type)}</span></td>
+      <td class="mono" style="font-size:12px;font-weight:700">${esc(e.sn)}</td>
+      <td>${move}</td>
+      <td class="note">${esc(e.detail)}</td>
+      <td style="text-align:right;white-space:nowrap">${action}</td>
+    </tr>`;
+  }).join("");
+  return head + `<div class="card"><table>
+    <thead><tr><th>When</th><th>Action</th><th>Part / Set</th><th>From → To</th><th>Detail</th><th style="text-align:right">Restore</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+function clearLog(){
+  uiConfirm("Clear the entire change log? This cannot be undone.", ()=>{ data.log = []; saveData(); toast("Log cleared"); }, "Clear");
+}
+
+// ---------- Locations tab ----------
+// ---------- Setup tab (SN prefixes + PN presets) ----------
+function setupHTML(){
+  const c = cfg();
+  const catLabel = {rack:"Steering Racks",pump:"Servopumps",caliper:"Calipers",mc:"Master Cylinders"};
+  const prefRows = ["caliper","mc","rack","pump"].map(cat=>`
+    <div class="setuprow">
+      <span class="slotlbl ${slotClsCat(cat)}" style="min-width:130px">${catLabel[cat]}</span>
+      <label style="font-size:11px;color:var(--dim)">SN prefix
+        <input style="width:90px;margin-left:6px" value="${esc((c.snPrefix||{})[cat]||"")}" onchange="setSnPrefix('${cat}',this.value)" placeholder="(none)">
+      </label>
+    </div>`).join("");
+  const pnRows = ["caliper","mc","rack","pump"].map(cat=>{
+    const list = (c.partNumbers||{})[cat]||[];
+    const chips = list.map(pn=>`<span class="prepchip">${esc(pn)} <b onclick="removePN('${cat}','${esc(pn)}')">×</b></span>`).join("");
+    return `<div class="setupgrp">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <span class="slotlbl ${slotClsCat(cat)}" style="min-width:130px">${catLabel[cat]}</span>
+        <input id="pn_new_${cat}" placeholder="add part number…" style="flex:1;min-width:120px">
+        <button onclick="addPN('${cat}')">Add</button>
+      </div>
+      <div class="prepchips">${chips||'<span style="font-size:11px;color:var(--faint)">none</span>'}</div>
+    </div>`;
+  }).join("");
+  return `
+    <div class="card" style="padding:14px;margin-bottom:12px">
+      <div class="setname" style="margin-bottom:4px">Serial-number prefixes</div>
+      <p style="font-size:11px;color:var(--dim);margin-bottom:10px">When adding a part you'll only type the number — the prefix is added automatically (e.g. Servopump → <b>SNK</b> 0993, Caliper/MC → <b>SNL</b> 3748, Rack → <b>#</b>218).</p>
+      ${prefRows}
+      <div style="margin-top:12px"><button class="primary" onclick="runNormalizeSNs()">Normalize all existing SNs to these prefixes</button>
+      <span style="font-size:11px;color:var(--dim);margin-left:8px">Fixes inconsistent SNs like "SN K1013" → "SNK 1013".</span></div>
+      <div style="margin-top:8px"><button class="primary" onclick="runNormalizePNs()">Normalize all part numbers</button>
+      <span style="font-size:11px;color:var(--dim);margin-left:8px">Formats PNs like "6VT611019AK" → "6VT 611 019 AK".</span></div>
+      <div style="margin-top:8px"><button onclick="runIntegrityCheck()">Run full integrity check</button>
+      <span style="font-size:11px;color:var(--dim);margin-left:8px">SNs + part numbers + structured fields, all at once.</span></div>
+    </div>
+    <div class="card" style="padding:14px;margin-bottom:12px">
+      <div class="setname" style="margin-bottom:4px">Part-number presets</div>
+      <p style="font-size:11px;color:var(--dim);margin-bottom:10px">These appear as a dropdown when adding a part, so you can pick instead of typing. For calipers, LEFT corners use a <b>125</b> part number and RIGHT corners a <b>126</b>.</p>
+      ${pnRows}
+    </div>
+    <div class="card" style="padding:14px">
+      <div class="setname" style="margin-bottom:4px">MC diameter presets</div>
+      <p style="font-size:11px;color:var(--dim);margin-bottom:10px">These appear as the <b>Diameters</b> dropdown when adding/editing a Master Cylinder.</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <input id="dia_new" placeholder="add diameter, e.g. 19.05/23.8 or HB 20.62 / Diff 20.62" style="flex:1;min-width:160px">
+        <button onclick="addDia()">Add</button>
+      </div>
+      <div class="prepchips">${(c.diameters||[]).map(d=>`<span class="prepchip">${esc(d)} <b onclick="removeDia('${esc(d)}')">×</b></span>`).join("")||'<span style="font-size:11px;color:var(--faint)">none</span>'}</div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:12px">
+      <div class="setname" style="margin-bottom:4px">Caliper seal presets</div>
+      <p style="font-size:11px;color:var(--dim);margin-bottom:10px">These appear as the <b>Seal</b> dropdown when adding/editing a brake caliper or a whole set (Excel column "Seals").</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <input id="seal_new" placeholder="add seal spec, e.g. X771" style="flex:1;min-width:160px">
+        <button onclick="addSeal()">Add</button>
+      </div>
+      <div class="prepchips">${(c.seals||[]).map(d=>`<span class="prepchip">${esc(d)} <b onclick="removeSeal('${esc(d)}')">×</b></span>`).join("")||'<span style="font-size:11px;color:var(--faint)">none</span>'}</div>
+    </div>`;
+}
+function addSeal(){
+  ensureConfig();
+  const el=document.getElementById("seal_new"); const d=(el.value||"").trim();
+  if(!d) return;
+  if(!data.config.seals.includes(d)) data.config.seals.push(d);
+  el.value=""; saveData(); toast("Seal added");
+}
+function removeSeal(d){
+  ensureConfig();
+  data.config.seals = (data.config.seals||[]).filter(x=>x!==d);
+  saveData(); toast("Seal removed");
+}
+function addDia(){
+  ensureConfig();
+  const el=document.getElementById("dia_new"); const d=(el.value||"").trim();
+  if(!d) return;
+  if(!data.config.diameters.includes(d)) data.config.diameters.push(d);
+  el.value=""; saveData(); toast("Diameter added");
+}
+function removeDia(d){
+  ensureConfig();
+  data.config.diameters = (data.config.diameters||[]).filter(x=>x!==d);
+  saveData(); toast("Diameter removed");
+}
+function runNormalizePNs(){ ensureConfig(); const n=migratePNs(); saveData(); toast(n?(n+" part number"+(n===1?"":"s")+" reformatted"):"All part numbers already consistent"); }
+function runIntegrityCheck(){ ensureConfig(); const a=migrateSNs(), b=migratePNs(); migrateFields(); mergeNotesToComment(); migrateMcDia(); migrateMcFluid(); migrateMcHoses(); migrateMcSubs(); migrateLocFix(); migrateTestHist(); saveData(); toast("Integrity check done — "+a+" SN(s), "+b+" PN(s) fixed"); }
+function runNormalizeSNs(){
+  ensureConfig();
+  const n = migrateSNs();
+  saveData();
+  toast(n ? (n+" serial number"+(n===1?"":"s")+" normalised") : "All serial numbers already consistent");
+}
+function setSnPrefix(cat, val){
+  if(!data.config) data.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  data.config.snPrefix[cat] = val;
+  saveData(); toast("Prefix saved");
+}
+function addPN(cat){
+  const el = document.getElementById("pn_new_"+cat); const pn = (el.value||"").trim();
+  if(!pn) return;
+  if(!data.config) data.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  const list = data.config.partNumbers[cat] = data.config.partNumbers[cat] || [];
+  if(!list.includes(pn)) list.push(pn);
+  saveData(); toast("Part number added");
+}
+function removePN(cat, pn){
+  if(!data.config) return;
+  data.config.partNumbers[cat] = (data.config.partNumbers[cat]||[]).filter(x=>x!==pn);
+  saveData();
+}
+
+// ---------- Parts Preparation tab ----------
+const PREP_STATUS = ["Planning","Ready to pack","Packed","Done"];
+const PREP_STATUS_STYLE = {
+  "Planning":{bg:"#ece5fb",fg:"#5b3da8",bd:"#d2c2f0"},
+  "Ready to pack":{bg:"#fdf3da",fg:"#9a6b07",bd:"#ecd9a0"},
+  "Packed":{bg:"#e6f0fa",fg:"#1c64a8",bd:"#c5d9ef"},
+  "Done":{bg:"#e3f6ec",fg:"#157a47",bd:"#bfe3d2"},
+};
+let prepPickId = null, prepPickCat = "caliper", prepSpec = "all", prepPickQ = "";
+
+function prepById(id){ return (data.preps||[]).find(x=>x.id===id); }
+
+function prepHTML(){
+  const all = data.preps||[];
+  const today = new Date().toISOString().slice(0,10);
+  const preps = all.filter(pr=> prepSpec==="all" || (pr.spec||"").toLowerCase()===prepSpec)
+    .filter(pr=> !hidePastTests || !pr.date || pr.date >= today)
+    .slice().sort((a,b)=>{ const da=a.date||"9999-99-99", db=b.date||"9999-99-99"; return da<db?-1:da>db?1:0; });
+  const fchip = (id,label)=>`<button class="pfilter ${prepSpec===id?'on':''}" onclick="prepSpec='${id}';renderMain()">${label}</button>`;
+  const head = `<div class="toolbar" style="margin-bottom:6px">
+    <button class="primary" onclick="openPrepModal()">+ New test prep</button>
+    <button class="pntoggle ${prepShowPN?'on':''}" onclick="prepShowPN=!prepShowPN;renderMain()" title="Show or hide part numbers on the chips">${prepShowPN?"Hide part numbers":"Show part numbers"}</button>
+    <button class="pntoggle ${!hidePastTests?'on':''}" onclick="hidePastTests=!hidePastTests;renderMain()" title="Show or hide tests already in the past (hidden by default)">Show past tests</button>
+  </div>
+  <div class="statuschips" style="margin-bottom:10px">${fchip("all","All")}${fchip("gravel","Gravel")}${fchip("tarmac","Tarmac")}</div>`;
+  if(!preps.length) return head + `<div class="card"><div class="empty">No test preps${prepSpec!=="all"?" for "+prepSpec:""}. Create one with "+ New test prep".</div></div>`;
+  const catName = {caliper:"Calipers",mc:"Master cylinders",rack:"Steering racks",pump:"Servopumps"};
+  function groupChips(arr, prId, mode){
+    // mode: "spare" (remove from planned), "oncar" (exclude from this prep), or false (read-only)
+    const setX = (set)=> mode==="spare" ? `removeSetFromPrep('${prId}','${jsq(set)}')` : mode==="oncar" ? `excludeSetFromPrep('${prId}','${jsq(set)}')` : "";
+    const partX = (pid)=> mode==="spare" ? `removeFromPrep('${prId}','${pid}')` : mode==="oncar" ? `excludeFromPrep('${prId}','${pid}')` : "";
+    return ["caliper","mc","rack","pump"].map(cat=>{
+      const items = arr.filter(p=>p.cat===cat);
+      // spare mode: always show every category (each gets a "+" quick-add); other modes skip empties
+      if(!items.length && mode!=="spare") return "";
+      let chips="";
+      if(items.length){
+        if(cat==="caliper"){
+          const sets={}; items.forEach(p=>{(sets[p.set]=sets[p.set]||[]).push(p);});
+          chips = Object.entries(sets).map(([set,a])=>{
+            const pns=[...new Set(a.map(x=>x.pn).filter(Boolean))];
+            const pnTag = (prepShowPN && pns.length)? `<span class="chippn">${esc(pns.join(" / "))}</span>`:"";
+            return `<span class="prepchip">${esc(set)} <small>(${a.length})</small>${pnTag}${mode?` <b class="chipx" onclick="${setX(set)}" title="Remove from this test">×</b>`:""}</span>`;
+          }).join("");
+        } else {
+          chips = items.map(p=>{
+            const subTag = (p.cat==="mc" && p.sub) ? `<span class="mcsub">${esc(MC_SUB_SHORT[p.sub]||p.sub)}</span>` : "";
+            const pnTag = (prepShowPN && p.pn) ? `<span class="chippn">${esc(p.pn)}</span>` : "";
+            return `<span class="prepchip">${esc(p.sn)}${pnTag}${subTag}<small> · ${esc(p.loc)}</small>${mode?` <b class="chipx" onclick="${partX(p.id)}" title="Remove from this test">×</b>`:""}</span>`;
+          }).join("");
+        }
+      }
+      const addBtn = mode==="spare" ? `<button class="prepgrp-add" onclick="openPrepPicker('${prId}','${cat}')" title="Add ${catName[cat]}">+</button>` : "";
+      const inner = items.length ? `<div class="prepchips">${chips}</div>` : `<span class="prepgrp-empty">—</span>`;
+      return `<div class="prepgrp"><span class="prepgrp-lbl ${slotClsCat(cat)}">${catName[cat]} (${items.length})</span>${addBtn}${inner}</div>`;
+    }).join("");
+  }
+  const cards = preps.map(pr=>{
+    // cars assigned to this test (e.g. "PT1+247"); known cars only
+    const prepCars = String(pr.car||"").split(/[+,/]/).map(x=>x.trim()).filter(x=>CARS.includes(x));
+    const excl = new Set(pr.excludeIds||[]);
+    const onCarParts = prepCars.length ? data.parts.filter(p=>prepCars.includes(p.loc) && !excl.has(p.id)) : [];
+    const onCarIds = new Set(onCarParts.map(p=>p.id));
+    // spares = manually planned parts that are NOT already on the assigned car(s)
+    const spareParts = (pr.partIds||[]).map(id=>partById(id)).filter(p=>p && !onCarIds.has(p.id));
+    const total = unitCount(onCarParts) + unitCount(spareParts);
+    // one ON CAR section per assigned car
+    const onCarBody = prepCars.map(car=>{
+      const carParts = data.parts.filter(p=>p.loc===car && !excl.has(p.id));
+      if(!carParts.length) return "";
+      return `<div class="prepsection"><div class="prepsec-lbl oncar">ON CAR — ${esc(car)} <small>(${unitCount(carParts)})</small></div>${groupChips(carParts, pr.id, "oncar")}</div>`;
+    }).join("");
+    const spareBody = `<div class="prepsection"><div class="prepsec-lbl spare">SPARES / EXTRA <small>(${unitCount(spareParts)})</small></div>${groupChips(spareParts, pr.id, "spare")}</div>`;
+    const body = onCarBody + spareBody;
+    return `<div class="card" style="margin-bottom:12px">
+      <div class="prephead">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          ${pr.cw?`<span class="cwtag">${esc(pr.cw)}</span>`:""}
+          <span class="setname">${esc(pr.name)}</span>
+          ${pr.spec?specTag(pr.spec):""}
+          ${pr.car?`<span class="carbadge">CAR ${esc(pr.car)}</span>`:""}
+          <span class="mono" style="font-size:11px;color:var(--dim)">${pr.date?esc(pr.date)+" · ":""}${pr.location?esc(pr.location)+" · ":""}${esc(pr.notes||"")} · ${total} parts</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="primary" onclick="openPrepPicker('${pr.id}')">+ Add parts</button>
+          ${((pr.partIds&&pr.partIds.length)||(pr.excludeIds&&pr.excludeIds.length))?`<button onclick="clearPrepParts('${pr.id}')" title="Restore: re-add spares cleared & un-exclude removed on-car parts">↺ Reset parts</button>`:""}
+          <button onclick="openPrepModal('${pr.id}')">Edit</button>
+          <button class="danger" onclick="deletePrep('${pr.id}')">Delete</button>
+        </div>
+      </div>
+      ${pr.notes?`<div style="padding:0 14px 6px;font-size:12px;color:var(--mut)">${esc(pr.notes)}</div>`:""}
+      <div class="prepbody">${body}</div>
+    </div>`;
+  }).join("");
+  return head + cards;
+}
+
+function openPrepModal(id){
+  const pr = id ? prepById(id) : {name:"",cw:"26CW",spec:"Tarmac",car:"",date:new Date().toISOString().slice(0,10),location:"",notes:"",status:"Planning"};
+  modalShell(id?`Edit prep — ${esc(pr.name)}`:"New test preparation", `
+    <div class="grid2">
+      <div class="full">${fld("Test name", `<input id="pr_name" value="${esc(pr.name||'')}" placeholder="France test…">`)}</div>
+      ${fld("CW", `<input id="pr_cw" value="${esc(pr.cw||'')}">`)}
+      ${fld("Spec", `<select id="pr_spec"><option ${pr.spec==='Tarmac'?'selected':''}>Tarmac</option><option ${pr.spec==='Gravel'?'selected':''}>Gravel</option><option value="" ${!pr.spec?'selected':''}>—</option></select>`)}
+      ${fld("Car(s)", `<input id="pr_car" value="${esc(pr.car||'')}" placeholder="PT2 / PT1+247">`)}
+      ${fld("Date", `<input id="pr_date" type="date" value="${esc(pr.date||'')}">`)}
+      <div class="full">${fld("Location / venue", `<input id="pr_loc" value="${esc(pr.location||'')}" placeholder="Nardo, Brno…">`)}</div>
+      <div class="full">${fld("Notes (dates, R-O…)", `<input id="pr_notes" value="${esc(pr.notes||'')}">`)}</div>
+    </div>
+    <div class="mfoot">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="savePrep(${id?`'${id}'`:'null'})">Save</button>
+    </div>`);
+}
+function savePrep(id){
+  const v = i => document.getElementById(i).value;
+  const name = v("pr_name").trim();
+  if(!name){ toast("Enter a test name"); return; }
+  if(id){
+    const pr = prepById(id);
+    Object.assign(pr, {name, cw:v("pr_cw"), spec:v("pr_spec"), car:v("pr_car"), date:v("pr_date"), location:v("pr_loc"), notes:v("pr_notes")});
+  } else {
+    data.preps.unshift({id:"prep"+Date.now(), name, cw:v("pr_cw"), spec:v("pr_spec"), car:v("pr_car"), date:v("pr_date"), location:v("pr_loc"), notes:v("pr_notes"), status:"Planning", partIds:[]});
+    logChange("added", name, "", "", "test prep created");
+  }
+  closeModal(); saveData(); toast(id?"Prep updated":"Prep created");
+}
+function deletePrep(id){
+  const pr = prepById(id); if(!pr) return;
+  uiConfirm(`Delete test prep "${pr.name}"? Parts themselves are not affected.`, ()=>{
+    data.preps = data.preps.filter(x=>x.id!==id);
+    saveData(); toast("Prep deleted");
+  });
+}
+function setPrepStatus(id, status){ const pr=prepById(id); if(pr){ pr.status=status; saveData(); } }
+function removeFromPrep(prepId, partId){
+  const pr=prepById(prepId); if(!pr) return;
+  pr.partIds = pr.partIds.filter(x=>x!==partId);
+  saveData();
+}
+function clearPrepParts(prepId){
+  const pr = prepById(prepId); if(!pr || !((pr.partIds&&pr.partIds.length)||(pr.excludeIds&&pr.excludeIds.length))) return;
+  uiConfirm(`Reset parts for "${pr.name}"? This clears planned spares and brings back any on-car parts you removed.`, ()=>{
+    pr.partIds = []; pr.excludeIds = [];
+    saveData(); toast("Test prep parts reset");
+  }, "Reset");
+}
+function excludeFromPrep(prepId, partId){
+  const pr = prepById(prepId); if(!pr) return;
+  if(!pr.excludeIds) pr.excludeIds = [];
+  if(!pr.excludeIds.includes(partId)) pr.excludeIds.push(partId);
+  saveData(); toast("Removed from this test");
+}
+function excludeSetFromPrep(prepId, setName){
+  const pr = prepById(prepId); if(!pr) return;
+  if(!pr.excludeIds) pr.excludeIds = [];
+  (data.parts||[]).forEach(p=>{ if(p.cat==="caliper" && p.set===setName && !pr.excludeIds.includes(p.id)) pr.excludeIds.push(p.id); });
+  saveData(); toast("Set removed from this test");
+}
+function removeSetFromPrep(prepId, set){
+  const pr=prepById(prepId); if(!pr) return;
+  const setIds = data.parts.filter(p=>p.cat==="caliper"&&p.set===set).map(p=>p.id);
+  pr.partIds = pr.partIds.filter(x=>!setIds.includes(x));
+  saveData();
+}
+
+function openPrepPicker(prepId, cat){ prepPickId=prepId; prepPickCat=cat||"caliper"; prepPickQ=""; renderPrepPicker(); }
+function setPickCat(c){ prepPickCat=c; renderPrepPicker(); }
+function renderPrepPicker(){
+  const pr = prepById(prepPickId); if(!pr) return;
+  const cats = [["caliper","Calipers"],["mc","Master cyl."],["rack","Racks"],["pump","Servopumps"]];
+  const tabs = `<div class="subtabs">${cats.map(([id,l])=>`<button class="${prepPickCat===id?'active':''}" onclick="prepPickCat='${id}';renderPrepPicker()">${l}</button>`).join("")}</div>`;
+  let list;
+  if(prepPickCat==="caliper"){
+    const sets = {};
+    data.parts.filter(p=>p.cat==="caliper"&&p.status!=="NOT ACTIVE / SCRAP").forEach(p=>{(sets[p.set]=sets[p.set]||[]).push(p);});
+    list = Object.entries(sets).sort((a,b)=>a[0].localeCompare(b[0])).map(([set,arr])=>{
+      const ids = arr.map(p=>p.id);
+      const on = ids.every(i=>pr.partIds.includes(i));
+      const hay = [set, arr[0].status, arr[0].loc, arr[0].fluid, arr[0].spec, arr[0].testRally, arr[0].seal, (Array.isArray(arr[0].tests)?arr[0].tests.map(t=>(TEST_HIST.short[t.i]||"")+" "+(t.m||"")).join(" "):"")].filter(Boolean).join(" ").toLowerCase();
+      return `<label class="pickrow" data-search="${esc(hay)}"><input type="checkbox" ${on?'checked':''} onchange="toggleSetInPrep('${prepPickId}','${esc(set)}')"><span class="picksn mono">${esc(set)}</span><span class="pickmeta">${esc(arr[0].status)} · ${esc(arr[0].loc)}${arr[0].fluid?" · "+esc(arr[0].fluid):""}</span></label>`;
+    }).join("");
+  } else {
+    const partRowPick = (p)=>{
+      const on = pr.partIds.includes(p.id);
+      const sub = p.cat==="mc"&&p.sub ? " · "+(MC_SUB_SHORT[p.sub]||p.sub) : "";
+      const hay = [p.sn, p.pn, p.status, p.loc, (p.cat==="mc"?MC_SUB_SHORT[p.sub]:""), specSummary(p)].filter(Boolean).join(" ").toLowerCase();
+      return `<label class="pickrow" data-search="${esc(hay)}"><input type="checkbox" ${on?'checked':''} onchange="togglePartInPrep('${prepPickId}','${p.id}')"><span class="picksn mono">${esc(p.sn)}</span><span class="pickmeta">${esc(p.status)} · ${esc(p.loc)}${sub}</span></label>`;
+    };
+    const arr = data.parts.filter(p=>p.cat===prepPickCat && p.status!=="NOT ACTIVE / SCRAP")
+      .sort((a,b)=> (STATUS_ORDER[a.status]??9)-(STATUS_ORDER[b.status]??9) || a.sn.localeCompare(b.sn));
+    if(prepPickCat==="mc"){
+      const mcGroups = [
+        ["Pedalbox (brake)",     p=>p.sub==="tandem"],
+        ["Clutch (single bore)", p=>p.sub==="clutch"],
+        ["Handbrake — Tandem",   p=>p.sub==="hb" && hbType(p)==="Tandem"],
+        ["Handbrake — Single",   p=>p.sub==="hb" && hbType(p)==="Single"],
+        ["Handbrake — other",    p=>p.sub==="hb" && !hbType(p)],
+      ];
+      list = mcGroups.map(([title,pred])=>{
+        const items = arr.filter(pred);
+        if(!items.length) return "";
+        return `<div class="pickgrouphead">${esc(title)}<span class="pickgcount">${items.length}</span></div>${items.map(partRowPick).join("")}`;
+      }).join("");
+    } else {
+      list = arr.map(partRowPick).join("");
+    }
+  }
+  const search = `<input id="prepSearch" class="picksearch" placeholder="Search SN, PN, status, location…" value="${esc(prepPickQ)}" oninput="prepPickQ=this.value; filterPrepPicker(this.value)">`;
+  modalShell(`Add parts → ${esc(pr.name)}`, `${tabs}${search}
+    <div class="picklist">${list||'<div class="empty">No parts.</div>'}<div class="empty picknohits" style="display:none">No matches.</div></div>
+    <div class="mfoot"><button class="primary" onclick="closeModal()">Done</button></div>`);
+  if(prepPickQ) setTimeout(()=>filterPrepPicker(prepPickQ), 0);
+}
+function filterPrepPicker(q){
+  q = String(q||"").toLowerCase().trim();
+  if(typeof document==="undefined") return 0;
+  const rows = document.querySelectorAll(".picklist .pickrow");
+  let shown=0;
+  rows.forEach(row=>{
+    const hay = (row.getAttribute && row.getAttribute("data-search")) || "";
+    const match = !q || hay.indexOf(q)>=0;
+    if(row.style) row.style.display = match ? "" : "none";
+    if(match) shown++;
+  });
+  const heads = document.querySelectorAll(".picklist .pickgrouphead");
+  heads.forEach(h=>{
+    let n = h.nextElementSibling, vis = 0;
+    while(n && !(n.classList && n.classList.contains("pickgrouphead"))){
+      if(n.classList && n.classList.contains("pickrow") && n.style && n.style.display!=="none") vis++;
+      n = n.nextElementSibling;
+    }
+    if(h.style) h.style.display = vis>0 ? "" : "none";
+  });
+  const none = document.querySelector(".picknohits");
+  if(none && none.style) none.style.display = (shown===0 && rows.length>0) ? "" : "none";
+  return shown;
+}
+function togglePartInPrep(prepId, partId){
+  const pr=prepById(prepId); if(!pr) return;
+  if(pr.partIds.includes(partId)) pr.partIds=pr.partIds.filter(x=>x!==partId);
+  else pr.partIds.push(partId);
+  saveData(); renderPrepPicker();
+}
+function toggleSetInPrep(prepId, set){
+  const pr=prepById(prepId); if(!pr) return;
+  const ids = data.parts.filter(p=>p.cat==="caliper"&&p.set===set).map(p=>p.id);
+  const allIn = ids.every(i=>pr.partIds.includes(i));
+  if(allIn) pr.partIds = pr.partIds.filter(x=>!ids.includes(x));
+  else ids.forEach(i=>{ if(!pr.partIds.includes(i)) pr.partIds.push(i); });
+  saveData(); renderPrepPicker();
+}
+
+const openLocs = new Set();
+function toggleLocOpen(name){ openLocs.has(name)?openLocs.delete(name):openLocs.add(name); renderMain(); }
+function slotClsCat(c){ return ({caliper:"sl-caliper",mc:"sl-mc",rack:"sl-rack",pump:"sl-pump"})[c]||""; }
+function locationsHTML(){
+  const locs = data.locations||[];
+  const countAt = name => data.parts.filter(p=>p.loc===name).length;
+  const rows = locs.map(l=>{
+    const carBadge = l.type==='car'
+      ? `<span class="badge" style="background:var(--ovr-soft);color:var(--ovr);border:1px solid var(--ovr-bd)">Test car</span>`
+      : `<span class="badge" style="background:#eef1f0;color:var(--mut);border:1px solid var(--line)">Storage</span>`;
+    return `<tr>
+      <td class="mono" style="font-weight:700;font-size:13px">${esc(l.name)}</td>
+      <td>${carBadge}</td>
+      <td class="mono" style="color:var(--mut);font-size:12px">${countAt(l.name)} parts</td>
+      <td style="text-align:right;white-space:nowrap">
+        <button onclick="openLocationModal('${esc(l.name)}')">Edit</button>
+        <button class="danger" onclick="removeLocation('${esc(l.name)}')">Remove</button>
+      </td>
+    </tr>`;
+  }).join("");
+  const catLabel = {caliper:"Calipers",mc:"Master cyl.",rack:"Racks",pump:"Servopumps"};
+  const cards = locs.map(l=>{
+    const here = data.parts.filter(p=>p.loc===l.name);
+    const open = openLocs.has(l.name);
+    // group: calipers by set, others individually
+    const byCat = {};
+    here.forEach(p=>{ (byCat[p.cat]=byCat[p.cat]||[]).push(p); });
+    const summary = ["caliper","mc","rack","pump"].filter(c=>byCat[c]).map(c=>{
+      if(c==="caliper"){ const ns=[...new Set(byCat[c].map(p=>p.set))].length; return `${ns} cal-set${ns===1?"":"s"}`; }
+      return `${byCat[c].length} ${catLabel[c].toLowerCase()}`;
+    }).join(" · ");
+    const detail = !open ? "" : `<div class="locdetail">` + ["caliper","mc","rack","pump"].filter(c=>byCat[c]).map(c=>{
+      let items;
+      if(c==="caliper"){
+        const sets={}; byCat[c].forEach(p=>{(sets[p.set]=sets[p.set]||[]).push(p);});
+        items = Object.entries(sets).map(([set,arr])=>`<span class="locchip" onclick="setTab('caliper')">${esc(set)} <small>(${arr.length})</small></span>`).join("");
+      } else {
+        items = byCat[c].map(p=>`<span class="locchip" onclick="${c==='mc'?`mcSub='all';`:''}setTab('${c}')">${esc(p.sn)}${c==='mc'&&p.sub?` <small>${p.sub}</small>`:''}</span>`).join("");
+      }
+      return `<div class="locgrp"><span class="locgrp-lbl ${slotClsCat(c)}">${catLabel[c]} (${byCat[c].length})</span><div class="locchips">${items}</div></div>`;
+    }).join("") + `</div>`;
+    const carBadge = l.type==='car'
+      ? `<span class="badge" style="background:var(--ovr-soft);color:var(--ovr);border:1px solid var(--ovr-bd)">Test car</span>`
+      : `<span class="badge" style="background:#eef1f0;color:var(--mut);border:1px solid var(--line)">Storage</span>`;
+    return `<div class="card" style="margin-bottom:10px">
+      <div class="loccard-head" onclick="toggleLocOpen('${esc(l.name)}')">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="chev" style="transition:transform .15s;${open?'transform:rotate(90deg)':''}">▶</span>
+          <span class="setname">${esc(l.name)}</span>
+          ${carBadge}
+          <span class="mono" style="font-size:11px;color:var(--dim)">${here.length} parts${summary?" · "+summary:""}</span>
+        </div>
+        <div style="display:flex;gap:6px" onclick="event.stopPropagation()">
+          <button onclick="openLocationModal('${esc(l.name)}')">Edit</button>
+          <button class="danger" onclick="removeLocation('${esc(l.name)}')">Remove</button>
+        </div>
+      </div>
+      ${detail}
+    </div>`;
+  }).join("");
+  return `<div class="toolbar" style="margin-bottom:10px">
+      <span style="font-size:12px;color:var(--mut)">${locs.length} locations · ${locs.filter(l=>l.type==='car').length} test cars · click a location to see its parts</span>
+      <button class="primary" style="margin-left:auto" onclick="openLocationModal()">+ Add location</button>
+    </div>
+    ${cards}
+    <p style="font-size:11px;color:var(--dim);margin-top:10px;line-height:1.6">
+      <b>Test cars</b> appear on the Overview with install slots. <b>Storage</b> locations (workshop, test track, cage) just hold parts.
+      Renaming a location updates every part and event automatically. Removing a location moves its parts to <b>${esc(REMOVED_LOC)}</b>.
+    </p>`;
+}
+let editingLoc = null;
+function openLocationModal(name){
+  editingLoc = name||null;
+  const l = name ? (data.locations.find(x=>x.name===name)||{name:"",type:"storage"}) : {name:"",type:"storage"};
+  modalShell(name?`Edit location — ${esc(name)}`:"Add location", `
+    <div class="grid2">
+      ${fld("Name", `<input id="loc_name" value="${esc(l.name||'')}" placeholder="PT3 / TT / CAGE…">`)}
+      ${fld("Type", `<select id="loc_type">
+        <option value="storage" ${l.type==='storage'?'selected':''}>Storage (workshop / track / cage)</option>
+        <option value="car" ${l.type==='car'?'selected':''}>Test car (shows on Overview)</option>
+      </select>`)}
+    </div>
+    <div class="mfoot">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="saveLocation()">Save</button>
+    </div>`);
+}
+function saveLocation(){
+  const name = document.getElementById("loc_name").value.trim();
+  const type = document.getElementById("loc_type").value;
+  if(!name){ toast("Enter a location name"); return; }
+  if(data.locations.find(l=>l.name===name && l.name!==editingLoc)){ toast("Location already exists"); return; }
+  if(editingLoc){
+    const l = data.locations.find(x=>x.name===editingLoc);
+    const oldName = l.name;
+    if(oldName!==name){
+      data.parts.forEach(p=>{ if(p.loc===oldName) p.loc=name; });
+      data.events.forEach(ev=>{ if(ev.car===oldName) ev.car=name; });
+      logChange("edit", oldName, oldName, name, "location renamed");
+    }
+    l.name=name; l.type=type;
+    closeModal(); saveData(); toast("Location updated");
+  } else {
+    data.locations.push({name,type});
+    logChange("added", name, "", name, "location ("+type+")");
+    closeModal(); saveData(); toast("Location added");
+  }
+}
+function removeLocation(name){
+  if(!data.locations.find(x=>x.name===name)) return;
+  if(data.locations.length<=1){ toast("Cannot remove the last location"); return; }
+  const cnt = data.parts.filter(p=>p.loc===name).length;
+  const fallback = (data.locations.find(d=>d.name!==name && d.type==="storage")||{}).name
+                 || (data.locations.find(d=>d.name!==name)||{}).name;
+  uiConfirm(`Remove location "${name}"?` + (cnt?` ${cnt} part(s) will move to ${fallback}.`:""), ()=>{
+    data.parts.forEach(p=>{ if(p.loc===name){ p.loc=fallback; logChange("moved", p.sn, name, fallback, "location removed"); } });
+    data.locations = data.locations.filter(x=>x.name!==name);
+    saveData(); toast(`Location "${name}" removed`);
+  }, "Remove");
+}
+function moveSet(set, loc){
+  const arr0 = data.parts.filter(p=>p.cat==="caliper"&&p.set===set);
+  const from = arr0[0] ? arr0[0].loc : "";
+  if(from===loc) return;
+  if(CARS.includes(loc)){
+    const others = [...new Set(data.parts.filter(p=>p.cat==="caliper"&&p.loc===loc&&p.set!==set).map(p=>p.set))];
+    others.forEach(os=>{
+      data.parts.forEach(p=>{ if(p.cat==="caliper" && p.set===os) p.loc = REMOVED_LOC; });
+      logChange("removed", os, loc, REMOVED_LOC, "displaced by "+set);
+    });
+  }
+  data.parts.forEach(p=>{ if(p.cat==="caliper" && p.set===set) p.loc=loc; });
+  logChange(CARS.includes(loc)?"installed":"moved", set, from, loc, "caliper set");
+  saveData(); toast(`${set} → ${loc}`);
+}
+
+// ===================== MODALS =====================
+function closeModal(){ document.getElementById("modals").innerHTML=""; }
+function uiConfirm(msg, onYes, yesLabel){
+  modalShell("Please confirm", `<p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.5">${esc(msg)}</p>
+    <div class="mfoot"><button onclick="closeModal()">Cancel</button>
+    <button class="danger" id="uiConfirmYes">${esc(yesLabel||"Delete")}</button></div>`);
+  document.getElementById("uiConfirmYes").onclick = ()=>{ closeModal(); onYes(); };
+}
+function modalShell(title, body){
+  document.getElementById("modals").innerHTML =
+    `<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+      <div class="mtitle">${title}</div>${body}
+    </div></div>`;
+}
+const fld = (label, inner) => `<div><span class="flbl">${label}</span>${inner}</div>`;
+
+function openSettings(){
+  modalShell("Settings — KM limits", `
+    <p style="font-size:12px;color:var(--mut);margin-bottom:12px;line-height:1.5">
+      Recommended max mileage per part category. Used for the wear bars and over-limit warnings.
+      Values from the Excel: Steering Rack 3000, Servopump 2500, Master Cylinder 6000. Calipers not specified.
+    </p>
+    <div class="grid2">
+      ${CATS.map(c=>{
+        const nm = c.id==="pump"?"Servopump":c.id==="caliper"?"Caliper":c.id==="mc"?"Master Cylinder":"Steering Rack";
+        return fld(nm+" (km)", `<input id="lim_${c.id}" type="number" value="${data.limits[c.id]}">`);
+      }).join("")}
+    </div>
+    <div class="mfoot between">
+      <button class="ghost" onclick="restoreDefaultLimits()">Restore defaults</button>
+      <div style="display:flex;gap:8px">
+        <button onclick="closeModal()">Cancel</button>
+        <button class="primary" onclick="saveSettings()">Save</button>
+      </div>
+    </div>`);
+}
+function restoreDefaultLimits(){
+  CATS.forEach(c=>{ document.getElementById("lim_"+c.id).value = DEFAULT_LIMITS[c.id]; });
+}
+function saveSettings(){
+  CATS.forEach(c=>{
+    const v = parseFloat(document.getElementById("lim_"+c.id).value);
+    if(!isNaN(v) && v>0) data.limits[c.id] = v;
+  });
+  closeModal(); saveData(); toast("Limits saved");
+}
+
+let editLoc = "";
+function locToggleHTML(current, cbName){
+  return `<div class="loctoggle" id="loctoggle">${LOCS.map(l=>
+    `<button type="button" class="${current===l?'on':''}" onclick="${cbName}('${l}')">${l}</button>`).join("")}
+  </div>`;
+}
+function setEditLoc(l){
+  editLoc = (editLoc===l) ? "" : l;
+  document.querySelectorAll("#loctoggle button").forEach(b=>b.classList.toggle("on", b.textContent===editLoc));
+}
+
+function openSetEditModal(setName){
+  const arr = (data.parts||[]).filter(p=>p.cat==="caliper" && p.set===setName);
+  if(!arr.length){ toast("Set not found"); return; }
+  const a = arr[0];
+  const loc = LOCS.includes(a.loc)?a.loc:"";
+  modalShell(`${esc(setName)} \u2014 edit whole set (${arr.length} corners)`, `
+    <div class="grid2">
+      ${fld("Status", `<select id="set_status">${STATUSES.map(st=>`<option ${a.status===st?'selected':''}>${st}</option>`).join("")}</select>`)}
+      ${fld("Fluid", selOpts("set_fluid", CAL_FLUIDS, a.fluid||""))}
+      ${fld("Hose spec", `<select id="set_hoseSpec">${["None","Gravel","Tarmac"].map(x=>`<option ${(a.hoseSpec||"None")===x?'selected':''}>${x}</option>`).join("")}</select>`)}
+      ${fld("Test / Rally", `<select id="set_testRally"><option value="">\u2014</option>${["Test","Rally"].map(x=>`<option ${a.testRally===x?'selected':''}>${x}</option>`).join("")}</select>`)}
+      ${fld("Seal", sealSelect("set_seal", a.seal||""))}
+    </div>
+    ${fld("Location", `<div class="locpick" style="margin-top:4px">${LOCS.map(l=>`<button class="${loc===l?'on':''}" onclick="setSetLoc('${l}')">${l}</button>`).join("")}</div>`)}
+    <div style="margin-top:10px">${fld("Last revision (applied to all corners)", `<input id="set_rev" value="${esc(a.rev||'')}" placeholder="YYYY-MM-DD">`)}</div>
+    <div style="margin-top:10px">${fld("Comment (applied to all corners)", `<input id="set_comment" value="${esc(a.comment||'')}">`)}</div>
+    <p style="font-size:11px;color:var(--dim);margin-top:8px">Changes apply to all ${arr.length} corners. Serial numbers, part numbers and positions stay per-corner.</p>
+    <div class="mfoot">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="saveSetEdit('${jsq(setName)}')">Save set</button>
+    </div>`);
+  setEditLoc(loc);
+}
+function setSetLoc(loc){
+  setEditLoc(loc);
+  document.querySelectorAll(".locpick button").forEach(b=>b.classList.toggle("on", b.textContent===loc));
+}
+function saveSetEdit(setName){
+  const v=i=>document.getElementById(i);
+  const arr = (data.parts||[]).filter(p=>p.cat==="caliper" && p.set===setName);
+  if(!arr.length) return;
+  const status=v("set_status").value, fluid=v("set_fluid").value, hoseSpec=v("set_hoseSpec").value, testRally=v("set_testRally").value, comment=v("set_comment").value, seal=v("set_seal").value, rev=(v("set_rev")?v("set_rev").value.trim():"");
+  const loc = (typeof editLoc!=="undefined" && editLoc) ? editLoc : arr[0].loc;
+  arr.forEach(p=>{
+    p.status=status; p.fluid=fluid; p.hoseSpec=hoseSpec;
+    p.spec = hoseSpec==="Tarmac"?"TARMAC":hoseSpec==="Gravel"?"GRAVEL":"";
+    p.testRally=testRally; p.comment=comment; p.loc=loc; p.seal=seal; p.rev=rev;
+  });
+  syncLocations(); enforceSingleSlot();
+  logChange("edited", setName, "", loc, "caliper set");
+  closeModal(); saveData(); toast("Set updated");
+}
+function openEditModal(id){
+  const p = partById(id); if(!p) return;
+  editLoc = LOCS.includes(p.loc) ? p.loc : "";
+  const hist = data.events.filter(e=>e.partIds.includes(id));
+  modalShell(`${esc(p.sn)} — edit`, `
+    <div class="grid2">
+      ${fld("PN", `<input id="f_pn" value="${esc(p.pn)}">`)}
+      ${fld("SN"+(snPrefixFor(p.cat)?` — prefix "${snPrefixFor(p.cat).trim()}"`:""), snFieldHTML(p.cat, p.sn, "f_sn"))}
+      ${fld("Status", `<select id="f_status">${STATUSES.map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join("")}</select>`)}
+      ${fld("Mileage (km)", `<input id="f_km" type="number" value="${p.km}">`)}
+      ${p.cat==="caliper" ? fld("Position", `<select id="f_pos">${["FL","FR","RL","RR","L","R","X"].map(x=>`<option ${p.pos===x?'selected':''}>${x}</option>`).join("")}</select>`) : ""}
+      ${p.cat==="caliper" ? fld("Fluid", selOpts("f_fluid", CAL_FLUIDS, p.fluid)) : ""}
+      ${p.cat==="caliper" ? fld("Test / Rally", selOpts("f_testRally", TEST_RALLY, p.testRally)) : ""}
+      ${p.cat==="caliper" ? fld("Seal", sealSelect("f_seal", p.seal||"")) : ""}
+      ${p.cat==="mc" ? fld("Type", `<select id="f_sub">${MC_SUBS.map(s=>`<option value="${s.id}" ${p.sub===s.id?'selected':''}>${s.label}</option>`).join("")}</select>`) : ""}
+      ${p.cat==="mc" ? fld("Diameters", diaSelect("f_dia", p.dia||"")) : ""}
+      ${p.cat==="mc" ? fld("Fluid", selOpts("f_fluid", CAL_FLUIDS, p.fluid||"")) : ""}
+      ${p.cat==="mc" ? fld("Hoses", `<select id="f_hoses"><option value="">\u2014</option><option value="Yes" ${p.hoses==="Yes"?'selected':''}>Installed</option><option value="No" ${p.hoses==="No"?'selected':''}>Not installed</option></select>`) : ""}
+      ${p.cat==="pump" ? fld("Plug size", selOpts("f_plug", PLUG_SIZES, p.plug)) : ""}
+      ${p.cat==="pump" ? fld("Hose", selOpts("f_hoses", PUMP_HOSES, p.hoses)) : ""}
+      ${p.cat==="pump" ? fld("Steering tank", selOpts("f_tank", TANK_STATES, p.tank)) : ""}
+      ${p.cat==="rack" ? fld("Hoses", selOpts("f_hoses", RACK_HOSES, p.hoses)) : ""}
+      ${p.cat==="rack" ? fld("Pressure sensors", selOpts("f_sensors", YESNO, p.sensors)) : ""}
+    </div>
+    <div style="margin-top:10px">${fld("Location", locToggleHTML(editLoc,"setEditLoc"))}</div>
+    <div style="margin-top:10px">${fld("Last revision", `<input id="f_rev" value="${esc(p.rev||'')}" placeholder="YYYY-MM-DD">`)}</div>
+    <div style="margin-top:10px">${fld("Comment", `<input id="f_comment" value="${esc(p.comment)}">`)}</div>
+    ${(Array.isArray(p.tests)&&p.tests.length)?`<div style="margin-top:8px"><div style="font-size:11px;color:var(--dim);margin-bottom:3px">Tests this part ran on / is prepared for</div>${testHistTags(p)}</div>`:""}
+    ${hist.length?`<div style="margin-top:14px"><span class="flbl">Event history (${hist.length})</span>
+      <div class="hist">${hist.map(ev=>`<div><span style="color:var(--mut)">${esc(ev.cw)} ${esc(ev.name)}</span><span style="color:#1d9e63">+${ev.km}</span></div>`).join("")}</div></div>`:""}
+    <div class="mfoot between">
+      <button class="danger" onclick="deletePart('${id}')">Delete</button>
+      <div style="display:flex;gap:8px">
+        <button onclick="closeModal()">Cancel</button>
+        <button class="primary" onclick="savePartEdit('${id}')">Save</button>
+      </div>
+    </div>`);
+}
+function savePartEdit(id){
+  const p = partById(id); if(!p) return;
+  const v = i => document.getElementById(i);
+  const before = {status:p.status, km:p.km, loc:p.loc};
+  p.pn=v("f_pn").value; p.sn=readSnField(p.cat,"f_sn"); p.status=v("f_status").value;
+  p.km=parseFloat(v("f_km").value)||0;
+  if(v("f_rev")) p.rev=v("f_rev").value.trim();
+  p.comment=v("f_comment").value; p.notes="";
+  if(v("f_pos")) p.pos=v("f_pos").value;
+  if(v("f_fluid")) p.fluid=v("f_fluid").value;
+  if(v("f_testRally")) p.testRally=v("f_testRally").value;
+  if(v("f_seal")) p.seal=v("f_seal").value;
+  if(v("f_sub")) p.sub=v("f_sub").value;
+  if(v("f_dia")) p.dia=v("f_dia").value;
+  if(v("f_hoses")) p.hoses=v("f_hoses").value;
+  if(v("f_plug")) p.plug=v("f_plug").value;
+  if(v("f_hoses")) p.hoses=v("f_hoses").value;
+  if(v("f_sensors")) p.sensors=v("f_sensors").value;
+  if(v("f_tank")) p.tank=v("f_tank").value;
+  // enforce single-slot rule when moving to a car via the edit modal
+  if(CARS.includes(editLoc) && editLoc!==p.loc){
+    data.parts.forEach(x=>{
+      if(x.id!==p.id && x.loc===editLoc && x.cat===p.cat && (p.cat!=="mc" || x.sub===p.sub) && p.cat!=="caliper") x.loc = REMOVED_LOC;
+    });
+  }
+  // bulletproof: setting location to a car ejects any conflicting occupant of the same slot
+  if(CARS.includes(editLoc)){
+    if(p.cat==="caliper"){
+      const others = [...new Set(data.parts.filter(x=>x.cat==="caliper" && x.loc===editLoc && x.set!==p.set).map(x=>x.set))];
+      others.forEach(os=>{
+        data.parts.forEach(x=>{ if(x.cat==="caliper" && x.set===os) x.loc=REMOVED_LOC; });
+        logChange("removed", os, editLoc, REMOVED_LOC, "displaced by "+p.set);
+      });
+    } else {
+      data.parts.forEach(x=>{
+        if(x.id!==p.id && x.loc===editLoc && x.cat===p.cat && (p.cat!=="mc" || x.sub===p.sub)){
+          x.loc=REMOVED_LOC; logChange("removed", x.sn, editLoc, REMOVED_LOC, "displaced by "+p.sn);
+        }
+      });
+    }
+  }
+  p.loc=editLoc;
+  if(before.loc!==p.loc) logChange("moved", p.sn, before.loc, p.loc, "manual edit");
+  if(before.status!==p.status) logChange("edit", p.sn, before.status, p.status, "status changed");
+  if(before.km!==p.km) logChange("edit", p.sn, before.km+" km", p.km+" km", "mileage edited");
+  // final safety net
+  enforceSingleSlot();
+  closeModal(); saveData(); toast("Saved");
+}
+function deletePart(id){
+  const p = partById(id); if(!p) return;
+  uiConfirm("Delete part "+p.sn+"?", ()=>{
+    logChange("deleted", p.sn, p.loc, "", p.cat+(p.set?" "+p.set:""));
+    data.parts = data.parts.filter(x=>x.id!==id);
+    closeModal(); saveData(); toast("Part deleted");
+  });
+}
+
+function openEventModal(){
+  const today = new Date().toISOString().slice(0,10);
+  modalShell("New event / test", `
+    <div class="grid2">
+      <div class="full">${fld("Name", `<input id="e_name" placeholder="Tarmac test Baruth…">`)}</div>
+      ${fld("CW", `<input id="e_cw" value="26CW">`)}
+      ${fld("Date", `<input id="e_date" type="date" value="${today}">`)}
+      ${fld("Car", `<select id="e_car" onchange="updateEventPreview()">${CARS.map(c=>`<option>${c}</option>`).join("")}</select>`)}
+      ${fld("Distance (km)", `<input id="e_km" type="number" value="0">`)}
+    </div>
+    <div id="e_preview" style="margin-top:12px;font-size:12px;color:var(--dim)"></div>
+    <div class="mfoot">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="submitEvent()">Log event</button>
+    </div>`);
+  updateEventPreview();
+}
+function updateEventPreview(){
+  const car = document.getElementById("e_car").value;
+  const affected = data.parts.filter(p=>p.loc===car);
+  document.getElementById("e_preview").innerHTML =
+    `Distance will be added to ${affected.length} parts currently installed on <b style="color:var(--acc)">${car}</b>:
+     <div class="mono" style="margin-top:4px;font-size:11px;color:var(--mut)">${affected.map(p=>esc(p.sn)).join(", ")||"— no parts installed —"}</div>`;
+}
+function submitEvent(){
+  const v = i => document.getElementById(i);
+  const ev = {name:v("e_name").value.trim(), cw:v("e_cw").value, date:v("e_date").value, car:v("e_car").value, km:parseFloat(v("e_km").value)||0};
+  if(!ev.name || !ev.km){ toast("Fill in name and distance"); return; }
+  const affected = data.parts.filter(p=>p.loc===ev.car);
+  affected.forEach(p=>{ p.km = Math.round((p.km+ev.km)*10)/10; });
+  data.events.unshift({...ev, id:"e"+Date.now(), ts:Date.now(), partIds:affected.map(p=>p.id)});
+  logChange("event", ev.car, "", "+"+ev.km+" km", ev.name+" ("+ev.cw+") · "+affected.length+" parts");
+  closeModal(); saveData();
+  toast(`+${ev.km} km → ${affected.length} parts on ${ev.car}`);
+}
+
+let addLoc = "WS";
+function setAddLoc(l){
+  addLoc = (addLoc===l) ? "" : l;
+  document.querySelectorAll("#loctoggle button").forEach(b=>b.classList.toggle("on", b.textContent===addLoc));
+}
+function cfg(){ return data.config || DEFAULT_CONFIG; }
+function snPrefixFor(cat){ return (cfg().snPrefix||{})[cat] || ""; }
+function applyPrefix(cat, raw){
+  raw = (raw||"").trim();
+  if(!raw) return "";
+  const pre = snPrefixFor(cat);
+  if(!pre) return raw;
+  // don't double-prefix if user already typed it
+  if(raw.toUpperCase().replace(/\s/g,"").startsWith(pre.toUpperCase().replace(/\s/g,""))) return raw;
+  return pre + raw;
+}
+function pnDatalist(cat){
+  const list = (cfg().partNumbers||{})[cat] || [];
+  return `<datalist id="a_pn_list">${list.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`;
+}
+function stripPrefix(cat, sn){
+  const pre = snPrefixFor(cat); if(!pre) return (sn||"").trim();
+  const ns = (sn||"").trim(), preN = pre.trim();
+  if(ns.toUpperCase().startsWith(preN.toUpperCase())) return ns.slice(preN.length).trim();
+  return ns;
+}
+// SN field with a locked prefix (used in Add + Edit). id is the input id.
+function selOpts(id, opts, cur){
+  return `<select id="${id}">${opts.map(o=>`<option value="${esc(o)}" ${((cur||"")===o)?'selected':''}>${o===""?"—":esc(o)}</option>`).join("")}</select>`;
+}
+function snFieldHTML(cat, currentSn, id){
+  const pre = snPrefixFor(cat);
+  if(pre) return `<div class="sninput"><span class="snpre">${esc(pre.trim())}</span><input id="${id}" value="${esc(stripPrefix(cat,currentSn||""))}" placeholder="number…"></div>`;
+  return `<input id="${id}" value="${esc(currentSn||"")}">`;
+}
+function readSnField(cat, id){
+  const el = document.getElementById(id); if(!el) return "";
+  return applyPrefix(cat, el.value);
+}
+// Normalise an SN to the configured prefix convention (e.g. "SN K1013" -> "SNK 1013", "SN L6609" -> "SNL 6609")
+function normSnByPrefix(cat, sn){
+  const pre = snPrefixFor(cat); if(!pre || !sn) return sn;
+  const preN = pre.trim().toUpperCase();
+  const compact = String(sn).toUpperCase().replace(/\s+/g,"");
+  if(compact.startsWith(preN)){
+    const rest = String(sn).replace(/\s+/g,"").slice(preN.length);
+    return preN + (pre.endsWith(" ") ? " " : "") + rest;
+  }
+  return sn;
+}
+function ensureConfig(){ if(!data.config || !data.config.snPrefix || !data.config.partNumbers) data.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); if(!Array.isArray(data.config.diameters)) data.config.diameters = JSON.parse(JSON.stringify(DEFAULT_CONFIG.diameters)); if(!Array.isArray(data.config.seals)) data.config.seals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.seals)); }
+function diaSelect(id, current){
+  ensureConfig();
+  const list = (data.config.diameters||[]).slice();
+  if(current && !list.includes(current)) list.unshift(current);
+  return `<select id="${id}"><option value="">\u2014</option>${list.map(d=>`<option value="${esc(d)}" ${d===current?'selected':''}>${esc(d)}</option>`).join("")}</select>`;
+}
+function sealSelect(id, current){
+  ensureConfig();
+  const list = (data.config.seals||[]).slice();
+  if(current && !list.includes(current)) list.unshift(current);
+  return `<select id="${id}"><option value="">\u2014</option>${list.map(d=>`<option value="${esc(d)}" ${d===current?'selected':''}>${esc(d)}</option>`).join("")}</select>`;
+}
+// Format a Škoda part number to "6VT 611 019 AK" (prefix + 3 + 3 + suffix). Leaves unknown formats untouched.
+function formatPN(pn){
+  if(!pn) return pn;
+  const compact = String(pn).toUpperCase().replace(/\s+/g,"");
+  const m = compact.match(/^(6V[A-Z])(\d{3})(\d{3})([A-Z0-9]*)$/);
+  if(!m) return String(pn).trim();
+  return [m[1], m[2], m[3], m[4]].filter(Boolean).join(" ");
+}
+function migratePNs(){
+  let n = 0;
+  (data.parts||[]).forEach(p=>{ const f = formatPN(p.pn); if(f!==p.pn){ p.pn=f; n++; } });
+  // also tidy the PN presets in config
+  ensureConfig();
+  const PNs = data.config.partNumbers;
+  Object.keys(PNs).forEach(cat=>{ PNs[cat] = PNs[cat].map(formatPN); });
+  return n;
+}
+// Backfill structured fields from legacy notes/fields. Idempotent: only fills when empty.
+function cleanNote(t){ return String(t||"").replace(/\s*·\s*·\s*/g," · ").replace(/^\s*·\s*|\s*·\s*$/g,"").trim(); }
+function migrateFields(){
+  (data.parts||[]).forEach(p=>{
+    const note = [p.comment, p.notes].filter(Boolean).join(" · ");
+    if(p.cat==="pump" && p.plug===undefined){
+      const m = note.match(/Plug\s*([0-9.]+|\?)/i);
+      p.plug = m ? m[1] : "";
+      p.notes = cleanNote(String(p.notes||"").replace(/Plug\s*([0-9.]+|\?)/ig,""));
+      p.comment = cleanNote(String(p.comment||"").replace(/Plug\s*([0-9.]+|\?)/ig,""));
+    }
+    if(p.cat==="rack"){
+      if(p.sensors===undefined){
+        const m = note.match(/(\d+)\s*sensor/i);
+        p.sensors = m ? (parseInt(m[1],10)>0 ? "Yes" : "No") : "";
+        p.notes = cleanNote(String(p.notes||"").replace(/\d+\s*sensors?/ig,""));
+        p.comment = cleanNote(String(p.comment||"").replace(/\d+\s*sensors?/ig,""));
+      }
+      if(p.hoses===undefined){
+        if(/no hose/i.test(note)) p.hoses = "Not equipped";
+        else if(/serial hose/i.test(note)) p.hoses = "Rally";
+        else if(/test hose/i.test(note)) p.hoses = "Test";
+        else p.hoses = "";
+        p.notes = cleanNote(String(p.notes||"").replace(/(no|serial|test)\s*hose/ig,""));
+      }
+    }
+    if(p.cat==="caliper"){
+      if(p.fluid!==undefined){
+        const f = String(p.fluid||"");
+        p.fluid = /halo/i.test(f) ? "Halo" : /castrol/i.test(f) ? "Castrol" : (CAL_FLUIDS.includes(f)?f:"");
+      } else p.fluid = "";
+      if(p.hoseSpec===undefined){
+        const sp = String(p.spec||"").toUpperCase();
+        p.hoseSpec = sp==="TARMAC" ? "Tarmac" : sp==="GRAVEL" ? "Gravel" : "None";
+      }
+      if(p.testRally===undefined){
+        p.testRally = /rally/i.test([p.set,note].join(" ")) ? "Rally" : "";
+      }
+    }
+  });
+}
+// Consolidate the old two-field model into a single Comment. Moves any Notes text into Comment, then clears Notes. Idempotent.
+function isDiameter(t){
+  t = String(t||"").trim();
+  if(!t) return false;
+  if(/^[\d.]+(\s*\/\s*[\d.]+)?$/.test(t)) return true;                 // "19.05/25.4" or "22.2"
+  if(/(hb|diff)/i.test(t) && /[\d.]/.test(t) && /\//.test(t)) return true; // "HB 20.62 / Diff 20.62"
+  return false;
+}
+// Pull the leading diameter token out of an MC comment into its own field. Idempotent.
+// Correct MC sub-type from the part number: 721263A = single-bore Handbrake, 721263B/C = Clutch (single bore).
+// Pedalbox brake (611019) stays tandem; tandem handbrake (611019 D-family) stays hb. "single" no longer exists.
+function mcSubFor(p){
+  if(p.cat!=="mc") return p.sub;
+  const pnc = String(p.pn||"").toUpperCase().replace(/[\s.]/g,"");
+  if(/721263A/.test(pnc)) return "hb";
+  if(/721263B/.test(pnc) || /721263C/.test(pnc)) return "clutch";
+  if(/711927/.test(pnc) || /711921/.test(pnc)) return "clutch";
+  if(p.sub==="single") return "clutch";
+  return p.sub;
+}
+function migrateMcSubs(){
+  let n=0;
+  (data.parts||[]).forEach(p=>{ if(p.cat==="mc"){ const w=mcSubFor(p); if(w!==p.sub){ p.sub=w; n++; } } });
+  return n;
+}
+// Pull Halo/Castrol out of an MC comment into its own fluid field. Idempotent (only when fluid is unset).
+// Pull "with hoses"/"no hoses" out of an MC comment into a structured field. Idempotent.
+function migrateMcHoses(){
+  let n=0;
+  (data.parts||[]).forEach(p=>{
+    if(p.cat!=="mc") return;
+    if(p.hoses===undefined || p.hoses===""){
+      const c=String(p.comment||"");
+      if(/with\s*hose/i.test(c)) p.hoses="Yes";
+      else if(/no\s*hose/i.test(c)) p.hoses="No";
+      else if(p.hoses===undefined) p.hoses="";
+    }
+    if(p.hoses){
+      const before=String(p.comment||"");
+      const after=before.replace(/(with|no)\s*hoses?/ig,"").replace(/^[\s,·]+|[\s,·]+$/g,"").trim();
+      if(after!==before){ p.comment=after; n++; }
+    }
+  });
+  return n;
+}
+function migrateMcFluid(){
+  let n=0;
+  (data.parts||[]).forEach(p=>{
+    if(p.cat!=="mc") return;
+    if(p.fluid===undefined){ p.fluid = /halo/i.test(p.comment||"") ? "Halo" : /castrol/i.test(p.comment||"") ? "Castrol" : ""; }
+    if(p.fluid){
+      const before = String(p.comment||"");
+      const after = before.replace(new RegExp(p.fluid,"ig"),"").replace(/^[\s,·]+|[\s,·]+$/g,"").replace(/^,\s*/,"").trim();
+      if(after!==before){ p.comment = after; n++; }
+    }
+  });
+  return n;
+}
+function migrateMcDia(){
+  let n=0;
+  (data.parts||[]).forEach(p=>{
+    if(p.cat==="mc" && p.dia===undefined){
+      const parts = String(p.comment||"").split("·").map(x=>x.trim());
+      if(parts.length && isDiameter(parts[0])){
+        p.dia = parts[0];
+        p.comment = parts.slice(1).filter(Boolean).join(" · ").trim();
+        n++;
+      } else p.dia = "";
+    }
+  });
+  return n;
+}
+function mergeNotesToComment(){
+  let n=0;
+  (data.parts||[]).forEach(p=>{
+    if(p.notes && String(p.notes).trim()){
+      p.comment = [p.comment, p.notes].map(x=>String(x||"").trim()).filter(Boolean).join(" · ");
+      p.notes = ""; n++;
+    }
+  });
+  return n;
+}
+function migrateSNs(){
+  if(!data || !Array.isArray(data.parts)) return 0;
+  ensureConfig();
+  let n=0;
+  data.parts.forEach(p=>{ const fixed = normSnByPrefix(p.cat, p.sn); if(fixed!==p.sn){ p.sn=fixed; n++; } });
+  return n;
+}
+function openAddModal(){
+  const cat = ["rack","pump","caliper","mc"].includes(tab) ? tab : "caliper";
+  addLoc = "WS";
+  modalShell("New part", `
+    <div class="grid2">
+      ${fld("Category", `<select id="a_cat" onchange="renderAddExtras()">${CATS.map(c=>`<option value="${c.id}" ${cat===c.id?'selected':''}>${c.label}</option>`).join("")}</select>`)}
+      <div id="a_extra1"></div>
+      <div id="a_extra2"></div>
+      <div class="full" id="a_extra3" style="display:contents"></div>
+      <div class="full" id="a_pnwrap"></div>
+      <div class="full" id="a_snwrap"></div>
+      ${fld("Status", `<select id="a_status">${STATUSES.map(s=>`<option ${s==="SPARE"?'selected':''}>${s}</option>`).join("")}</select>`)}
+    </div>
+    <div style="margin-top:10px">${fld("Location", locToggleHTML(addLoc,"setAddLoc"))}</div>
+    <div style="margin-top:10px">${fld("Comment", `<input id="a_comment">`)}</div>
+    <div class="mfoot">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="submitAdd()">Add part</button>
+    </div>`);
+  renderAddExtras();
+}
+function renderAddExtras(){
+  const cat = document.getElementById("a_cat").value;
+  const e1 = document.getElementById("a_extra1"), e2 = document.getElementById("a_extra2");
+  const e3 = document.getElementById("a_extra3");
+  e1.innerHTML=""; e2.innerHTML=""; if(e3) e3.innerHTML="";
+  if(cat==="mc"){ e1.innerHTML = fld("MC type", `<select id="a_sub">${MC_SUBS.map(s=>`<option value="${s.id}">${s.label}</option>`).join("")}</select>`); e2.innerHTML = fld("Diameters", diaSelect("a_dia","")); if(e3) e3.innerHTML = fld("Fluid", selOpts("a_fluid", CAL_FLUIDS, "")) + fld("Hoses", `<select id="a_hoses"><option value="">\u2014</option><option value="Yes">Installed</option><option value="No">Not installed</option></select>`); }
+  if(cat==="caliper"){
+    e1.innerHTML = fld("Set", `<input id="a_set" placeholder="SET 11">`);
+    e2.innerHTML = fld("Position", `<select id="a_pos" onchange="suggestCaliperPN()">${["FL","FR","RL","RR","L","R","X"].map(x=>`<option>${x}</option>`).join("")}</select>`);
+    if(e3) e3.innerHTML = fld("Fluid", selOpts("a_fluid", CAL_FLUIDS, "")) + fld("Test / Rally", selOpts("a_testRally", TEST_RALLY, "")) + fld("Seal", sealSelect("a_seal", ""));
+  }
+  if(cat==="pump"){ e1.innerHTML = fld("Plug size", selOpts("a_plug", PLUG_SIZES, "")); e2.innerHTML = fld("Hose", selOpts("a_hoses", PUMP_HOSES, "")); if(e3) e3.innerHTML = fld("Steering tank", selOpts("a_tank", TANK_STATES, "")); }
+  if(cat==="rack"){
+    e1.innerHTML = fld("Hoses", selOpts("a_hoses", RACK_HOSES, ""));
+    e2.innerHTML = fld("Pressure sensors", selOpts("a_sensors", YESNO, ""));
+  }
+  // PN: datalist of presets (editable)
+  document.getElementById("a_pnwrap").innerHTML = fld("Part number (PN)", `<input id="a_pn" list="a_pn_list" placeholder="choose or type…">${pnDatalist(cat)}`);
+  // SN: prefix shown, user types the number only
+  const pre = snPrefixFor(cat);
+  document.getElementById("a_snwrap").innerHTML = fld("Serial number (SN)" + (pre?` — prefix "${pre.trim()}"`:""), snFieldHTML(cat, "", "a_sn"));
+  if(cat==="caliper") suggestCaliperPN();
+}
+function suggestCaliperPN(){
+  const posEl = document.getElementById("a_pos"); const pnEl = document.getElementById("a_pn");
+  if(!posEl || !pnEl || pnEl.value) return;
+  const pos = posEl.value; const list = (cfg().partNumbers||{}).caliper || [];
+  // LEFT side = ...125..., RIGHT side = ...126...
+  const want = (pos==="FL"||pos==="RL"||pos==="L") ? "125" : (pos==="FR"||pos==="RR"||pos==="R") ? "126" : "";
+  if(want){ const m = list.find(x=>x.includes(" "+want+" ")||x.includes(want)); if(m) pnEl.placeholder = "suggest: "+m; }
+}
+function submitAdd(){
+  const v = i => { const el=document.getElementById(i); return el?el.value:""; };
+  const cat = v("a_cat");
+  const sn = applyPrefix(cat, v("a_sn"));
+  if(!sn){ toast("Fill in the SN"); return; }
+  const p = {id:"p"+Date.now(), cat, pn:v("a_pn"), sn, status:v("a_status"),
+    loc:addLoc, km:0, comment:v("a_comment"), notes:""};
+  if(p.cat==="mc"){ p.sub = v("a_sub")||"tandem"; p.dia = v("a_dia"); p.fluid = v("a_fluid"); p.hoses = v("a_hoses"); }
+  if(p.cat==="caliper"){ p.set=v("a_set"); p.pos=v("a_pos")||"FL"; p.fluid=v("a_fluid"); p.hoseSpec="None"; p.spec=""; p.testRally=v("a_testRally"); p.seal=v("a_seal"); }
+  if(p.cat==="pump"){ p.plug=v("a_plug"); p.hoses=v("a_hoses"); p.tank=v("a_tank"); }
+  if(p.cat==="rack"){ p.hoses=v("a_hoses"); p.sensors=v("a_sensors"); }
+  data.parts.push(p);
+  logChange("added", p.sn, "", p.loc, p.cat+(p.set?" "+p.set:""));
+  closeModal(); saveData(); toast("Part added");
+}
+
+// ===================== START =====================
+(async()=>{ await loadData(); ensureConfig(); migrateSNs(); migratePNs(); migrateFields(); mergeNotesToComment(); migrateMcDia(); migrateMcFluid(); migrateMcHoses(); migrateMcSubs(); migrateLocFix(); migrateTestHist(); applyDataPatches(); syncLocations(); enforceSingleSlot(); history=[JSON.stringify(data)]; histIndex=0; render(); })();
+</script>
+</body>
+</html>
